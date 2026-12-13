@@ -2097,7 +2097,7 @@ function drawBag(){
    (c.name ? 'Cor: '+c.name : '') + (c.name && r ? ' · ' : '') + (r ? 'Ref. '+r : ''),
    zs.length ? 'Tamanho desejado: ' + (b.t || 'a definir') : '',
    'Valor: ' + brl(c.price),
-   `${BASE}#p-${p.id}-${b.c}`].filter(Boolean).join('\n'); });
+   `${BASE}p/${p.id}-${b.c}`].filter(Boolean).join('\n'); });
  const anyT = bag.some(b => b.t), anyZ = bag.some(b => { const q = products.find(x=>x.id===b.id); return sizesOf(q, q.colors[b.c]).length; });
  const msg = `${greet()}! Vi estas peças na vitrine da Sucesso Select e tenho interesse:\n\n${lines.join('\n\n')}\n\nTotal: ${brl(total)} (${bag.length === 1 ? '1 peça' : bag.length + ' peças'})`
   + (anyT ? '\n\nOs tamanhos acima são a minha preferência. Pode conferir a disponibilidade, por favor?' : anyZ ? '\n\nPode me ajudar com os tamanhos e conferir a disponibilidade, por favor?' : '');
