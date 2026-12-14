@@ -503,7 +503,12 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
 .fbp button.g{color:var(--acc)}
 .fbp .fball{margin-bottom:6px;padding-bottom:12px;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .fbs{flex:none;width:1px;height:24px;background:var(--line);margin:0 18px}
-.fbc{display:flex;align-items:center;gap:0 clamp(16px,2vw,28px);overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:40px}
+.fbw{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.fbc{display:flex;align-items:center;gap:0 clamp(16px,2vw,28px);overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;scroll-behavior:smooth;--ml:#000;--mr:#000;-webkit-mask:linear-gradient(90deg,var(--ml),#000 48px,#000 calc(100% - 48px),var(--mr));mask:linear-gradient(90deg,var(--ml),#000 48px,#000 calc(100% - 48px),var(--mr))}
+.fbc.fl{--ml:transparent}.fbc.fr{--mr:transparent}
+.fba{position:absolute;top:50%;z-index:2;width:32px;height:32px;margin-top:-16px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.fba:hover{border-color:var(--ink)}.fba[hidden]{display:none}
+.fba.l{left:0}.fba.r{right:0}
 .fbc::-webkit-scrollbar{display:none}
 .fbc button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:16px 0 14px;font:400 15px/1 Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
 .fbc button:hover{color:var(--ink)}
@@ -1855,13 +1860,22 @@ function drawBrands(){
  const has = brand!=='Todas' && brand!==TAB_OPP;
  brEl.innerHTML = `<div class="fbm"><button type="button" class="fbb${has?' on':''}" aria-expanded="false" aria-haspopup="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${has?`<b>${esc(brand)}</b><span class="fbx" data-clear="1" aria-label="Limpar marca">×</span>`:'Marcas'+CV}</button>`
   + `<div class="fbp" hidden><button type="button" class="fball" data-b="Todas" aria-current="${!has}">Todas as marcas</button><div class="fbg">${bs.map(b => `<button type="button" class="${isG(b)?'g':''}" data-b="${esc(b)}" aria-current="${b===brand}">${isG(b)?GMARK:''}${esc(b)}</button>`).join('')}</div></div></div>`
-  + (cs.length ? `<span class="fbs"></span><div class="fbc">${['Todos',...cs].map(c => `<button type="button" data-c="${esc(c)}" aria-current="${c===cat}">${c==='Todos'?'Tudo':esc(c)}</button>`).join('')}</div>` : '');
- const a = brEl.querySelector('.fbc [aria-current=true]'); if(a && cat!=='Todos'){ const r = a.parentElement; r.scrollLeft = a.offsetLeft - r.offsetLeft - 20; }
+  + (cs.length ? `<span class="fbs"></span><div class="fbw"><button type="button" class="fba l" data-d="-1" aria-label="Categorias anteriores" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="fbc">${['Todos',...cs].map(c => `<button type="button" data-c="${esc(c)}" aria-current="${c===cat}">${c==='Todos'?'Tudo':esc(c)}</button>`).join('')}</div><button type="button" class="fba r" data-d="1" aria-label="Mais categorias" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>` : '');
+ const r = brEl.querySelector('.fbc');
+ if(r){ const a = r.querySelector('[aria-current=true]'); r.style.scrollBehavior = 'auto'; if(a && cat!=='Todos') r.scrollLeft = a.offsetLeft - r.offsetLeft - (r.clientWidth - a.offsetWidth) / 2; r.style.scrollBehavior = '';
+  r.addEventListener('scroll', fbArrows, {passive:true});
+  r.addEventListener('wheel', e => { if(Math.abs(e.deltaY) > Math.abs(e.deltaX) && r.scrollWidth > r.clientWidth){ e.preventDefault(); r.scrollLeft += e.deltaY; } }, {passive:false});
+  requestAnimationFrame(fbArrows); }
 }
+function fbArrows(){ const r = brEl.querySelector('.fbc'); if(!r) return; const [l, rt] = brEl.querySelectorAll('.fba'), over = r.scrollWidth > r.clientWidth + 2;
+ const atL = r.scrollLeft <= 2, atR = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
+ l.hidden = !over || atL; rt.hidden = !over || atR; r.classList.toggle('fl', over && !atL); r.classList.toggle('fr', over && !atR); }
+window.addEventListener('resize', fbArrows);
 function fbOpen(on){ const b = brEl.querySelector('.fbb'), p = brEl.querySelector('.fbp'); if(!b) return; b.setAttribute('aria-expanded', on); p.hidden = !on; }
 brEl.addEventListener('click', e => {
  if(e.target.closest('[data-clear]')){ brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; drawChips(); draw(); goView(); return; }
  if(e.target.closest('.fbb')){ fbOpen(brEl.querySelector('.fbp').hidden); return; }
+ const ar = e.target.closest('.fba'); if(ar){ const r = brEl.querySelector('.fbc'); r.scrollBy({left: +ar.dataset.d * r.clientWidth * 0.7}); return; }
  const t = e.target.closest('button[data-b]');
  if(t){ brand = t.dataset.b; cat = 'Todos'; fam = 'Todas'; if(brand==='Todas') allv = sec==='all'; else allv = false; fbOpen(false); drawChips(); draw(); goView(); return; }
  const c = e.target.closest('button[data-c]');
