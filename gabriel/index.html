@@ -484,6 +484,38 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
  .simg{grid-auto-columns:44%;gap:12px}
  .sima{display:none}
 }
+
+/* ---- Barra de filtro: Marcas + categorias da seção ---- */
+.brl.fb{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:0;min-height:52px}
+.fbm{position:relative;flex:none}
+.fbb{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.fbb b{font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--acc)}
+.fbb .cv{transition:transform .2s}
+.fbb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.fbb.on{background:var(--ink);color:var(--bg)}.fbb.on b{color:var(--gold)}
+.fbx{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:-6px;border-radius:50%;background:rgba(255,255,255,.18);font-size:13px;line-height:1}
+.fbp{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:min(560px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 50px -20px rgba(0,0,0,.4);padding:10px}
+.fbp[hidden]{display:none}
+.fbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.fbp button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font:400 14.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.fbp button:hover{background:var(--soft)}
+.fbp button[aria-current=true]{font-weight:600;background:var(--soft)}
+.fbp button.g{color:var(--acc)}
+.fbp .fball{margin-bottom:6px;padding-bottom:12px;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.fbs{flex:none;width:1px;height:24px;background:var(--line);margin:0 18px}
+.fbc{display:flex;align-items:center;gap:0 clamp(16px,2vw,28px);overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:40px}
+.fbc::-webkit-scrollbar{display:none}
+.fbc button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:16px 0 14px;font:400 15px/1 Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.fbc button:hover{color:var(--ink)}
+.fbc button[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+@media(max-width:900px){
+ .brl.fb{overflow:visible;gap:0;padding-right:0}
+ .fbs{margin:0 12px}
+ .fbc{gap:0 20px}
+ .fbc button{font-size:14px}
+ .fbp{position:fixed;left:12px;right:12px;top:auto;width:auto;max-height:70vh;overflow:auto}
+ .fbg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -494,7 +526,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="search" id="q" type="search" placeholder="Buscar" aria-label="Buscar peça, marca, cor ou referência"></label>
  <div class="hr"><button type="button" class="ib" id="srBtn" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="ib" id="locBtn" aria-label="Endereço da loja" title="Nossa loja"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></button><div class="city" id="seller">Belo Horizonte · MG</div><button class="bagbtn" id="bagBtn" aria-label="Abrir sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bagn" id="bagN" hidden>0</span></button></div>
 </div></header>
-<nav class="brands" id="brands" aria-label="Marcas"><div class="wrap brl" id="brl"></div></nav>
+<nav class="brands" id="brands" aria-label="Marcas"><div class="wrap brl fb" id="brl"></div></nav>
 
 <section class="hero"><div class="wrap intro">
   <h2>Sucesso Select</h2>
@@ -1819,17 +1851,24 @@ const brEl = document.getElementById('brl'), CV = '<svg class="cv" width="10" he
 function drawBrands(){
  const ps = products.filter(p => secOk(p));
  const bs = [...new Set(ps.map(p => p.brand))].sort((a,b) => (isG(b) - isG(a)) || a.localeCompare(b,'pt'));
- brEl.innerHTML = bs.map(b => {
-  const cs = [...new Set(ps.filter(p => p.brand===b).map(p => p.cat))].sort(catSort);
-  return `<div class="bri"><button type="button" class="bb${isG(b)?' g':''}" data-b="${esc(b)}" aria-current="${b===brand}">${isG(b)?GMARK:''}${esc(b)}${CV}</button><div class="bd">${cs.map(c => `<button type="button" data-b="${esc(b)}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button type="button" class="ball" data-b="${esc(b)}">Ver tudo da marca</button></div></div>`;
- }).join('');
+ const cs = [...new Set(ps.filter(p => brand==='Todas' || brand===TAB_OPP || p.brand===brand).map(p => p.cat))].sort(catSort);
+ const has = brand!=='Todas' && brand!==TAB_OPP;
+ brEl.innerHTML = `<div class="fbm"><button type="button" class="fbb${has?' on':''}" aria-expanded="false" aria-haspopup="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${has?`<b>${esc(brand)}</b><span class="fbx" data-clear="1" aria-label="Limpar marca">×</span>`:'Marcas'+CV}</button>`
+  + `<div class="fbp" hidden><button type="button" class="fball" data-b="Todas" aria-current="${!has}">Todas as marcas</button><div class="fbg">${bs.map(b => `<button type="button" class="${isG(b)?'g':''}" data-b="${esc(b)}" aria-current="${b===brand}">${isG(b)?GMARK:''}${esc(b)}</button>`).join('')}</div></div></div>`
+  + (cs.length ? `<span class="fbs"></span><div class="fbc">${['Todos',...cs].map(c => `<button type="button" data-c="${esc(c)}" aria-current="${c===cat}">${c==='Todos'?'Tudo':esc(c)}</button>`).join('')}</div>` : '');
+ const a = brEl.querySelector('.fbc [aria-current=true]'); if(a && cat!=='Todos'){ const r = a.parentElement; r.scrollLeft = a.offsetLeft - r.offsetLeft - 20; }
 }
+function fbOpen(on){ const b = brEl.querySelector('.fbb'), p = brEl.querySelector('.fbp'); if(!b) return; b.setAttribute('aria-expanded', on); p.hidden = !on; }
 brEl.addEventListener('click', e => {
- const t = e.target.closest('button[data-b]'); if(!t) return;
- brand = t.dataset.b; cat = t.dataset.c || 'Todos'; fam = 'Todas'; allv = false;
- const bi = t.closest('.bri'); bi.classList.add('shut'); bi.addEventListener('mouseleave', () => bi.classList.remove('shut'), {once:true});
- drawChips(); draw(); goView();
+ if(e.target.closest('[data-clear]')){ brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; drawChips(); draw(); goView(); return; }
+ if(e.target.closest('.fbb')){ fbOpen(brEl.querySelector('.fbp').hidden); return; }
+ const t = e.target.closest('button[data-b]');
+ if(t){ brand = t.dataset.b; cat = 'Todos'; fam = 'Todas'; if(brand==='Todas') allv = sec==='all'; else allv = false; fbOpen(false); drawChips(); draw(); goView(); return; }
+ const c = e.target.closest('button[data-c]');
+ if(c){ cat = c.dataset.c; fam = 'Todas'; if(cat==='Todos' && brand==='Todas' && sec==='all') allv = true; drawChips(); draw(); goView(); }
 });
+document.addEventListener('click', e => { if(!e.target.closest('.fbm')) fbOpen(false); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') fbOpen(false); });
 // Título da página (6): voltar + categorias da marca/seção + nome
 const phd = document.getElementById('phd'), pcats = document.getElementById('pcats'), phT = document.getElementById('phT');
 const secName = s => ({m:'Masculino', f:'Feminino', esp:'Tamanhos especiais', opp:'Oportunidades'})[s] || '';
@@ -1838,7 +1877,7 @@ function drawPhd(home, t){
  if(home) return;
  const cats = [...new Set(products.filter(byBrand).map(p => p.cat))].sort(catSort);
  const back = brand!=='Todas' ? (sec!=='all' ? secName(sec) : 'Início') : 'Início';
- pcats.innerHTML = `<button type="button" class="bk" data-back="1">&larr; ${esc(back)}</button>` + (cats.length > 1 ? ['Todos',...cats].map(c => `<button type="button" data-c="${esc(c)}" aria-current="${c===cat}">${c==='Todos'?'Tudo':esc(c)}</button>`).join('') : '');
+ pcats.innerHTML = `<button type="button" class="bk" data-back="1">&larr; ${esc(back)}</button>`;
  phT.textContent = brand!=='Todas' ? brand + (sec==='m' || sec==='f' ? ' ' + secName(sec) : '') + (cat!=='Todos' ? ' · ' + cat : '')
    : sec!=='all' ? secName(sec) + (cat!=='Todos' ? ' · ' + cat : '')
    : t ? 'Busca: “' + q.trim() + '”' : (cat!=='Todos' ? cat : 'Todas as peças');
