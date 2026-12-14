@@ -2120,13 +2120,15 @@ document.getElementById('dAdd').addEventListener('click', () => {
 });
 
 // ---- Tamanho desejado (a disponibilidade é conferida pelo vendedor) ----
-const SZ_TOP = ['P','M','G','GG'], SZ_BOT = ['P','M','G','GG','36','38','40','42','44','46','48'];
+const SZ_TOP = ['P','M','G','GG'], SZ_NUM = ['36','38','40','42','44','46','48'];
+// Calças e bermudas jeans/sarja usam numeração; moletom, treino, tactel, banho etc. usam letras
+const numSize = p => /jeans|sarja|chino|skinny|sleenker|denim/i.test(p.name);
 function sizesOf(p, c){
  if(!p) return [];
  if(p.cat==='Calçados'){ const a = p.gen==='Feminino' ? 33 : 37, z = p.gen==='Feminino' ? 40 : 45; return Array.from({length:z-a+1}, (_,i) => String(a+i)); }
  if(['Acessórios','Óculos','Relógios','Perfumes','Meias'].includes(p.cat)) return [];
  const ex = espCol(p, c) ? ESP_ORD.filter(t => ESP.get(p.id).t.has(t)) : [];
- if(['Calças','Bermudas e Shorts','Bermudas','Shorts'].includes(p.cat) || (p.cat==='Moda Praia' && !p.gen)) return [...SZ_BOT.slice(0,4), ...ex, ...SZ_BOT.slice(4)];
+ if(['Calças','Bermudas e Shorts','Bermudas','Shorts'].includes(p.cat) || (p.cat==='Moda Praia' && !p.gen)) return numSize(p) ? SZ_NUM : [...SZ_TOP, ...ex];
  if(p.cat==='Cuecas') return ['P','M','G','GG', ...ex];
  return [...SZ_TOP, ...ex];
 }
