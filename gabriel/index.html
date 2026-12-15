@@ -436,7 +436,7 @@ html.inb .fbar #tCat,.fbar #tCat{display:none!important}
 /* ---- Página do produto (cada peça com o próprio link) ---- */
 .dlg,.dlg.on{display:none;position:static;inset:auto;background:none;padding:0;z-index:auto}
 html.pv .dlg{display:block}
-html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):not(.bag):not(#ckb):not(script){display:none!important}
+html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):not(.bag):not(#ckb):not(#zm):not(script){display:none!important}
 #dlg .panel{max-width:1360px;margin:0 auto;border-radius:0;max-height:none;overflow:visible;display:block;padding:0 clamp(14px,3vw,40px) 30px;background:var(--bg)}
 .pvtop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:0 clamp(24px,4vw,64px);align-items:start}
 #dlg .x,#dlg .gal{display:none}
@@ -561,6 +561,23 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
  .xb .xc{padding:10px 14px;font-size:10.5px;letter-spacing:.08em;white-space:nowrap}
  .xo.xh{display:none}
 }
+
+/* ---- Zoom das fotos ---- */
+.pvgal img{cursor:zoom-in}
+.zm{position:fixed;inset:0;z-index:200;background:#fff;display:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.zm.on{display:block}
+.zmv{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
+.zmv img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;cursor:zoom-in;transition:transform .25s ease;will-change:transform}
+.zm.z .zmv img{cursor:zoom-out}
+.zmb{position:absolute;z-index:2;width:46px;height:46px;border:1px solid #e2e2e2;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.zmb:hover{border-color:#111}
+.zmx{top:16px;right:16px}
+.zmp{left:16px;top:50%;margin-top:-23px}.zmn{right:16px;top:50%;margin-top:-23px}
+.zm.z .zmp,.zm.z .zmn{display:none}
+.zmc{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 12px Inter,system-ui,sans-serif}
+.zmh{position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:2;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:500 12px Inter,system-ui,sans-serif;white-space:nowrap;transition:opacity .4s}
+.zm.z .zmh,.zmh.off{opacity:0}
+@media(max-width:700px){.zmp,.zmn{display:none}.zmx{top:12px;right:12px}}
 </style>
 </head>
 <body>
@@ -588,6 +605,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
 
 <footer><div class="wrap">Sucesso Select · Revendedor autorizado das marcas · Valores sujeitos a alteração e disponibilidade em loja.</div></footer>
 
+<div class="zm" id="zm" role="dialog" aria-modal="true" aria-label="Foto ampliada"><div class="zmv" id="zmV"><img id="zmI" alt=""></div><span class="zmh" id="zmH">Toque na foto para ampliar</span><button type="button" class="zmb zmx" id="zmX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="zmb zmp" id="zmP" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="zmb zmn" id="zmN" aria-label="Próxima foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="zmc" id="zmC"></span></div>
 <div class="dlg" id="dlg" role="region" aria-labelledby="dName">
  <div class="panel">
   <div class="pvbar"><nav class="pvcr" id="pvCr" aria-label="Caminho"></nav><button type="button" class="pvbk" id="pvBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button></div>
@@ -2124,7 +2142,38 @@ function close(){
  pvLeave(true); pvHist('replaceState', pvHomeUrl());
 }
 function toList(){ pvLeave(false); pvHist('pushState', pvHomeUrl(), {ss: 1}); }
-window.addEventListener('popstate', () => { const r = pvParse(); if(r){ open(r.id, r.c, true, true); } else pvLeave(true); });
+window.addEventListener('popstate', () => { if(zm.el.classList.contains('on')){ zmClose(true); return; } const r = pvParse(); if(r){ open(r.id, r.c, true, true); } else pvLeave(true); });
+
+// ---- Zoom das fotos ----
+const zm = {el: document.getElementById('zm'), img: document.getElementById('zmI'), list: [], i: 0, z: false, pushed: false};
+function zmShow(){ const n = zm.list.length; zm.img.src = zm.list[zm.i]; zm.img.alt = cur ? cur.brand + ' ' + cur.name + ' – foto ' + (zm.i + 1) : ''; document.getElementById('zmC').textContent = n > 1 ? (zm.i + 1) + ' / ' + n : ''; document.getElementById('zmC').hidden = n < 2; document.getElementById('zmP').hidden = document.getElementById('zmN').hidden = n < 2; zmZoom(false); }
+function zmOpen(i){
+ zm.list = [...document.querySelectorAll('#pvGal img')].map(x => x.currentSrc || x.src); if(!zm.list.length) return;
+ zm.i = i; zm.el.classList.add('on'); document.documentElement.style.overflow = 'hidden'; zmShow();
+ document.getElementById('zmH').textContent = matchMedia('(hover: none)').matches ? 'Toque na foto para ampliar' : 'Clique na foto para ampliar';
+ document.getElementById('zmH').classList.remove('off'); setTimeout(() => document.getElementById('zmH').classList.add('off'), 2200);
+ zm.pushed = pvHist('pushState', location.pathname + location.search + location.hash, {ss: 1, zm: 1});
+ document.getElementById('zmX').focus();
+}
+function zmClose(fromPop){ if(!zm.el.classList.contains('on')) return; zm.el.classList.remove('on'); document.documentElement.style.overflow = ''; zmZoom(false); if(!fromPop && zm.pushed && history.state && history.state.zm) history.back(); zm.pushed = false; }
+function zmStep(d){ const n = zm.list.length; if(n < 2) return; zm.i = (zm.i + d + n) % n; zmShow(); }
+function zmOrigin(x, y){ const r = zm.img.getBoundingClientRect(); if(zm.z){ /* rect is scaled: undo */ } const b = zm.base || r; const px = Math.max(0, Math.min(100, (x - b.left) / b.width * 100)), py = Math.max(0, Math.min(100, (y - b.top) / b.height * 100)); zm.img.style.transformOrigin = px + '% ' + py + '%'; }
+function zmZoom(on, x, y){ zm.z = on; zm.el.classList.toggle('z', on); if(on){ zm.base = zm.img.getBoundingClientRect(); zmOrigin(x, y); zm.img.style.transform = 'scale(2.4)'; } else { zm.img.style.transform = ''; zm.base = null; } }
+document.getElementById('pvGal').addEventListener('click', e => { const im = e.target.closest('img'); if(!im) return; zmOpen([...im.closest('.pvgal').querySelectorAll('img')].indexOf(im)); });
+document.getElementById('zmX').addEventListener('click', () => zmClose());
+document.getElementById('zmP').addEventListener('click', () => zmStep(-1));
+document.getElementById('zmN').addEventListener('click', () => zmStep(1));
+zm.img.addEventListener('click', e => { if(zm.moved) return; zmZoom(!zm.z, e.clientX, e.clientY); });
+zm.el.addEventListener('mousemove', e => { if(zm.z && !zm.touch) zmOrigin(e.clientX, e.clientY); });
+document.getElementById('zmV').addEventListener('click', e => { if(e.target.id === 'zmV' && !zm.moved){ zm.z ? zmZoom(false) : zmClose(); } });
+// toque: deslizar troca a foto; ampliado, o dedo passeia pela foto
+zm.el.addEventListener('touchstart', e => { zm.touch = true; zm.moved = false; const t = e.touches[0]; zm.sx = t.clientX; zm.sy = t.clientY; zm.img.style.transition = zm.z ? 'none' : ''; }, {passive: true});
+zm.el.addEventListener('touchmove', e => { const t = e.touches[0]; if(Math.abs(t.clientX - zm.sx) + Math.abs(t.clientY - zm.sy) > 8) zm.moved = true; if(zm.z) zmOrigin(zm.base.left + zm.base.width - (t.clientX - zm.base.left), zm.base.top + zm.base.height - (t.clientY - zm.base.top)); }, {passive: true});
+zm.el.addEventListener('touchend', e => { zm.img.style.transition = ''; const t = e.changedTouches[0], dx = t.clientX - zm.sx, dy = t.clientY - zm.sy;
+ if(!zm.z && zm.moved && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) zmStep(dx < 0 ? 1 : -1);
+ else if(!zm.z && zm.moved && dy > 90 && Math.abs(dy) > Math.abs(dx)) zmClose();
+ setTimeout(() => { zm.moved = false; }, 50); });
+document.addEventListener('keydown', e => { if(!zm.el.classList.contains('on')) return; if(e.key === 'Escape'){ e.stopPropagation(); zm.z ? zmZoom(false) : zmClose(); } if(e.key === 'ArrowRight') zmStep(1); if(e.key === 'ArrowLeft') zmStep(-1); }, true);
 function pvCount(){ const g = document.getElementById('pvGal'), n = g.children.length; if(n < 2){ document.getElementById('pvN').textContent = ''; return; } const i = Math.round(g.scrollLeft / Math.max(1, g.clientWidth)); document.getElementById('pvN').textContent = (i + 1) + ' / ' + n; }
 document.getElementById('pvGal').addEventListener('scroll', () => requestAnimationFrame(pvCount), {passive: true});
 document.getElementById('pvBack').addEventListener('click', close);
