@@ -26,7 +26,7 @@ gtag('js', new Date()); gtag('config', 'G-12QY9SV8J4');
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calma, elegante, de loja masculina de marcas — a peça é a estrela
    IDEA: uma arara de loja vista de frente; o cliente passeia pelas peças
@@ -521,6 +521,46 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
  .fbp{position:fixed;left:12px;right:12px;top:auto;width:auto;max-height:70vh;overflow:auto}
  .fbg{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ---- Banner de Natal ---- */
+.hbnr.xb{background:radial-gradient(75% 110% at 22% 55%,#c41e33 0%,#9c1325 42%,#6e0915 80%,#58060f 100%);color:#fff;text-align:left;overflow:hidden}
+.xb .xcv{position:absolute;top:0;right:0;height:100%;width:66%;pointer-events:none}
+.xb .xfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xb .xin{position:relative;z-index:3;height:100%;max-width:1280px;margin:0 auto;padding:0 max(4vw,20px);display:flex;align-items:center}
+.xb .xt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(4px,.6vw,10px);width:min(44%,520px)}
+.xg{background:linear-gradient(180deg,#fff3c4 0%,#f1cf7c 30%,#c9973f 62%,#f4d98d 85%,#b98531 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xb .xk2{font:600 clamp(11px,1vw,14px)/1 Inter,system-ui,sans-serif;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase}
+.xb h3{margin:0;font:400 clamp(54px,7.4vw,112px)/1 'Great Vibes',cursive;padding:0 .12em;filter:drop-shadow(0 3px 6px rgba(60,0,8,.45))}
+.xb .xs2{font:600 clamp(11px,1.05vw,15px)/1.3 Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.xb p{margin:2px 0 0;max-width:30em;font:400 clamp(13px,1.1vw,15.5px)/1.5 Inter,system-ui,sans-serif;color:#f7dcdc}
+.xb .xc{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(8px,1vw,14px);padding:13px 24px;border-radius:999px;color:#4a0610;background:linear-gradient(180deg,#f6dc95,#c9973f);font:700 clamp(11px,.95vw,13.5px)/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 22px rgba(60,0,8,.35);transition:transform .2s}
+.xb:hover .xc{transform:translateY(-2px)}
+/* enfeites pendurados */
+.xo{position:absolute;top:0;z-index:2;width:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:xsw var(--d,4s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.xo:before{content:"";width:1.5px;height:var(--h,80px);background:linear-gradient(#e9c47e,#b98531)}
+.xo svg,.xo .xbag{display:block;filter:drop-shadow(0 8px 10px rgba(50,0,6,.45))}
+@keyframes xsw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.xbag{position:relative;width:var(--w,96px);margin-top:-2px}
+.xbag svg{width:100%;height:auto;filter:none}
+.hbnr .xbag img{position:absolute;left:50%;top:66%;width:40%;height:auto;object-fit:contain;transform:translate(-50%,-50%)}
+/* confete e brilhos */
+.xq{position:absolute;top:-6%;width:var(--s);height:calc(var(--s) * 2.2);background:linear-gradient(#f6dc95,#b98531);border-radius:1px;animation:xqf var(--d) linear infinite;animation-delay:var(--dl);opacity:.9}
+@keyframes xqf{0%{top:-6%;transform:translateX(0) rotate(0)}100%{top:106%;transform:translateX(var(--x)) rotate(var(--r))}}
+.xsp{position:absolute;width:var(--s);height:var(--s);color:#fff3c4;animation:xspk var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+.xsp svg{width:100%;height:100%;display:block}
+@keyframes xspk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.xo,.xq,.xsp{animation:none}.xq{display:none}}
+@media(max-width:760px){
+ .xb .xcv{width:100%}
+ .xb .xin{padding:0 14px}
+ .xb .xt{width:64%}
+ .xb p{display:none}
+ .xb .xk2{font-size:8.5px;letter-spacing:.3em}
+ .xb h3{font-size:50px}
+ .xb .xs2{font-size:9px;letter-spacing:.18em}
+ .xb .xc{padding:10px 14px;font-size:10.5px;letter-spacing:.08em;white-space:nowrap}
+ .xo.xh{display:none}
+}
 </style>
 </head>
 <body>
@@ -537,7 +577,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   <h2>Sucesso Select</h2>
   <p>Conheça os modelos e os valores da loja. Gostou de alguma peça? Toque nela e fale com o nosso vendedor para consultar tamanhos e fechar a compra.</p>
   <button type="button" class="hcta" id="heroAll">Ver todas as peças</button>
- </div><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><main class="wrap">
+ </div><button type="button" class="hbnr xb" id="xmasB" data-act="all" aria-label="Feliz Natal — Sucesso Select — escolher presentes" tabindex="-1"><canvas class="xcv" aria-hidden="true"></canvas><span class="xfx" aria-hidden="true"></span><span class="xin"><span class="xt"><span class="xk2 xg">Sucesso Select</span><h3 class="xg">Feliz Natal</h3><span class="xs2 xg">Presente de sucesso é Sucesso Select</span><p>Lacoste, Fred Perry, Diesel, Plein Sport e muito mais. Escolha aqui e o nosso vendedor separa o presente para você.</p><span class="xc">Escolher presentes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></button><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Feliz Natal" aria-pressed="false"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><main class="wrap">
  <section class="sug" id="sug" aria-label="Sugestões para você"><h2>Sugestões para você</h2><div class="strack" id="strack"></div><div class="sdots" id="sdots"></div></section>
  <div class="phd" id="phd" hidden><nav class="pcats" id="pcats" aria-label="Categorias"></nav><h1 id="phT"></h1></div>
  <div class="fbar"><button class="ftog" id="tCat" aria-expanded="false" aria-controls="cats" hidden>Categoria<b></b></button><button class="ftog" id="tCol" aria-expanded="false" aria-controls="cols">Cores<b></b><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="ftog" id="tOpp" aria-pressed="false" hidden>Oportunidades</button><label class="sortw"><select id="sort" aria-label="Ordenar peças"><option value="rel">Ordenar</option><option value="pmin">Menor preço</option><option value="pmax">Maior preço</option><option value="top">Mais vendidos</option><option value="new">Mais recentes</option></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label><div class="count" id="count"></div></div>
@@ -2348,6 +2388,74 @@ function quickAdd(card){
 document.getElementById('bagSend').addEventListener('click', () => { const items = bag.map(b => { const p = products.find(x=>x.id===b.id); return p ? gaItem(p, b.c) : null; }).filter(Boolean); ssTrack('generate_lead', {currency:'BRL', value: items.reduce((t,i)=>t+(i.price||0),0), items}); });
 function openFromHash(){ const r = pvParse(); if(!r) return; if(cur && document.documentElement.classList.contains('pv') && cur.id === r.id && ci === r.c) return; open(r.id, r.c, true, true); }
 window.addEventListener('hashchange', openFromHash);
+
+// ---- Banner de Natal: pinheiro, enfeites pendurados, sacola da loja e confete ----
+const XSS = 'data:image/png;base64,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';
+function xRng(seed){ let x = seed; return () => { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
+function xPine(cv){
+ const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width), H = Math.round(r.height);
+ if(!W || !H) return; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr); g.lineCap = 'round';
+ const sc = Math.max(.55, Math.min(1.15, H / 480)), rnd = xRng(7);
+ const DARK = ['#0b3d22','#0e4a29','#11552f'], MID = ['#17673a','#1d7a44','#23874b'], LIGHT = ['#2f9a57','#3aa862','#52b871'];
+ const branch = (x0, y0, ang, len, w) => {
+  const cx = x0 + Math.cos(ang) * len * .5 + (rnd() - .5) * len * .25, cy = y0 + Math.sin(ang) * len * .5 + (rnd() - .5) * len * .25;
+  const x1 = x0 + Math.cos(ang) * len, y1 = y0 + Math.sin(ang) * len;
+  const P = t => [(1-t)*(1-t)*x0 + 2*(1-t)*t*cx + t*t*x1, (1-t)*(1-t)*y0 + 2*(1-t)*t*cy + t*t*y1];
+  const steps = Math.round(len / (2.6 * sc));
+  for(const layer of [DARK, MID, LIGHT]){
+   const lw = layer === DARK ? 2.2 : layer === MID ? 1.7 : 1.2, sh = layer === DARK ? 1 : layer === MID ? .88 : .66;
+   for(let i = 2; i < steps; i++){
+    const t = i / steps, [px, py] = P(t), [qx, qy] = P(Math.min(1, t + .02)), dir = Math.atan2(qy - py, qx - px);
+    for(const side of [-1, 1]){
+     if(rnd() < .18) continue;
+     const a = dir + side * (.45 + rnd() * .6) + (rnd() - .5) * .25, L = (24 + rnd() * 22) * sc * w * sh * (1 - .5 * t);
+     g.strokeStyle = layer[Math.floor(rnd() * layer.length)]; g.lineWidth = lw * sc;
+     g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + Math.cos(a) * L * .55, py + Math.sin(a) * L * .55 - 2, px + Math.cos(a + side * .12) * L, py + Math.sin(a + side * .12) * L); g.stroke();
+    }
+   }
+  }
+  g.strokeStyle = '#5a3a1e'; g.lineWidth = 2.2 * sc; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke();
+ };
+ const mob = W < 500 && H < 400;
+ const B = mob ? [[W*.78,-30,2.15,H*.42,.7],[W*1.02,-10,2.45,H*.5,.75],[W*1.03,H*.28,2.85,H*.3,.6]]
+  : [[W*.42,-40,2.0,H*.5,.9],[W*.7,-50,2.15,H*.66,1.05],[W*1.0,-30,2.4,H*.72,1.1],[W*1.04,H*.2,2.75,H*.52,1],[W*.86,-60,1.85,H*.56,.95],[W*1.05,H*.45,2.95,W*.2,.9],[W*.58,-30,1.6,H*.4,.85],[W*.95,-20,2.0,H*.48,.9]];
+ B.forEach(b => branch(...b));
+ // serpentinas douradas
+ const gold = g.createLinearGradient(0, 0, 0, H); gold.addColorStop(0, '#f6dc95'); gold.addColorStop(.5, '#c9973f'); gold.addColorStop(1, '#f1cf7c');
+ g.strokeStyle = gold; g.lineWidth = 2.4 * sc;
+ const curls = mob ? 5 : 11;
+ for(let k = 0; k < curls; k++){ const x = W * (.15 + rnd() * .82), y = H * (.05 + rnd() * .55), n = 3 + Math.floor(rnd() * 3), rr = (5 + rnd() * 3) * sc;
+  g.beginPath(); for(let i = 0; i <= n * 24; i++){ const t = i / 24 * Math.PI * 2, xx = x + Math.cos(t) * rr * .6, yy = y + i * rr * .09 + Math.sin(t) * rr * .35; i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); }
+ // confete parado
+ for(let k = 0; k < (mob ? 30 : 80); k++){ const x = W * (.2 + rnd() * .8), y = H * rnd() * rnd() * .9, s = (2 + rnd() * 3) * sc;
+  g.save(); g.translate(x, y); g.rotate(rnd() * 3); g.fillStyle = rnd() < .5 ? '#f1cf7c' : '#c9973f'; g.fillRect(-s, -s * .45, s * 2, s * .9); g.restore(); }
+}
+function xSnow(sz){ // floco dourado
+ const arm = `<path d="M50 50 L50 5" stroke="url(#xgd)" stroke-width="5" stroke-linecap="round"/><path d="M50 15 L41 7 M50 15 L59 7 M50 26 L38 15 M50 26 L62 15" stroke="url(#xgd)" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M50 30 L57 39 L50 46 L43 39 Z" fill="#fff3c4" opacity=".55"/><circle cx="50" cy="6" r="5" fill="url(#xgd)"/>`;
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true">${[0,60,120,180,240,300].map(a => `<g transform="rotate(${a} 50 50)">${arm}</g>`).join('')}<circle cx="50" cy="50" r="11" fill="url(#xgd)"/><circle cx="50" cy="50" r="5" fill="#fff3c4" opacity=".6"/></svg>`;
+}
+const xStar = sz => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12.4 28.6 31 2.9-23.4 20.6 6.9 30.4L50 72.6 23.1 88.5 30 58.1 6.6 37.5l31-2.9z" fill="url(#xgd)" stroke="#8a5a18" stroke-width="2" stroke-linejoin="round"/><path d="M50 22l7 16 17 2-13 11 4 17-15-9" fill="#fff3c4" opacity=".35"/></svg>`;
+const xBall = (sz, c) => `<svg width="${sz}" height="${Math.round(sz*1.12)}" viewBox="0 0 100 112" aria-hidden="true"><rect x="40" y="0" width="20" height="14" rx="3" fill="url(#xgd)"/><circle cx="50" cy="62" r="46" fill="url(#${c})"/><ellipse cx="34" cy="42" rx="13" ry="8" fill="#fff" opacity=".45" transform="rotate(-35 34 42)"/></svg>`;
+const xBag = w => `<span class="xbag" style="--w:${w}px"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M33 30 C33 8 67 8 67 30" fill="none" stroke="url(#xgd)" stroke-width="5"/><path d="M14 30 H86 L92 112 H8 Z" fill="#111"/><path d="M14 30 H86 L92 112 H8 Z" fill="none" stroke="url(#xgd)" stroke-width="2.5"/><path d="M14 30 H86 L86.6 35 H13.4 Z" fill="url(#xgd)"/></svg><img src="${XSS}" alt=""></span>`;
+function xmasFx(el){
+ const fx = el.querySelector('.xfx'); if(!fx || fx.childElementCount) return;
+ const mob = innerWidth < 760;
+ const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="xgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bd"/><stop offset=".35" stop-color="#e9c47e"/><stop offset=".6" stop-color="#b98531"/><stop offset="1" stop-color="#f4d98d"/></linearGradient><radialGradient id="xbr" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff6a7a"/><stop offset=".5" stop-color="#c8172e"/><stop offset="1" stop-color="#5e0610"/></radialGradient><radialGradient id="xbg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d9a95a"/><stop offset="1" stop-color="#7a4f14"/></radialGradient></defs></svg>`;
+ // [posição %, comprimento do fio, peça, esconder no celular]
+ const k = mob ? .6 : 1;
+ const items = mob
+  ? [[74, 62, xSnow(42)], [87, 26, xBag(54)], [97, 92, xBall(24,'xbr')], [80, 140, xStar(20)]]
+  : [[53, 120, xBall(58,'xbr')], [58, 230, xStar(40), 1], [63, 170, xSnow(118)], [69, 90, xStar(34)], [74, 140, xBag(112)], [80, 250, xSnow(96), 1], [85, 110, xBall(50,'xbg')], [90, 190, xSnow(84)], [95, 120, xBall(46,'xbr')], [92, 300, xStar(32), 1]];
+ let h = defs;
+ items.forEach(([x, len, html, hide], i) => { h += `<span class="xo${hide?' xh':''}" style="left:calc(${x}% - 0px);--h:${Math.round(len * (innerHeight < 700 && !mob ? .8 : 1))}px;--d:${(3.2 + (i * 7 % 5) * .5).toFixed(1)}s;--dl:-${(i * .9 % 3).toFixed(1)}s">${html}</span>`; });
+ const nq = mob ? 12 : 36;
+ for(let i = 0; i < nq; i++){ h += `<i class="xq" style="left:${(35 + Math.random()*65).toFixed(1)}%;--s:${(2 + Math.random()*2.5).toFixed(1)}px;--x:${(Math.random()*60-30).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;--d:${(6 + Math.random()*6).toFixed(1)}s;--dl:-${(Math.random()*12).toFixed(1)}s"></i>`; }
+ const sp = '<svg viewBox="0 0 24 24"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"/></svg>';
+ for(let i = 0; i < (mob ? 6 : 12); i++){ h += `<i class="xsp" style="left:${(40 + Math.random()*58).toFixed(1)}%;top:${(8 + Math.random()*80).toFixed(1)}%;--s:${(8 + Math.random()*10).toFixed(0)}px;--d:${(2 + Math.random()*2.5).toFixed(1)}s;--dl:-${(Math.random()*4).toFixed(1)}s">${sp}</i>`; }
+ fx.innerHTML = h;
+ const cv = el.querySelector('.xcv'); const draw = () => xPine(cv); draw(); let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(draw, 200); });
+ if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+}
 // ---- Banner de lançamento (Mizuno Wave Prophecy 16) ----
 (function(){
  const b0 = document.getElementById('launch'); if(!b0) return;
@@ -2355,7 +2463,8 @@ window.addEventListener('hashchange', openFromHash);
  const imgs = {launch:'mz-banner-p16'};
  const all = [...hero.querySelectorAll('.hbnr')], dl = [...dots.querySelectorAll('button')];
  const bs = [];
- all.forEach((el, k) => { const p = products.find(x => x.id === el.dataset.id); if(!p){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.querySelector('img').src = src(el.dataset.img || imgs[el.id]); el.addEventListener('click', () => open(p.id, 0, true)); bs.push(el); });
+ all.forEach((el, k) => { if(el.dataset.act){ const d = new Date(); if(d.getMonth() !== 11 || d.getDate() > 25){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => document.getElementById('heroAll').click()); bs.push(el); requestAnimationFrame(() => xmasFx(el)); return; }
+ const p = products.find(x => x.id === el.dataset.id); if(!p){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.querySelector('img').src = src(el.dataset.img || imgs[el.id]); el.addEventListener('click', () => open(p.id, 0, true)); bs.push(el); });
  if(!bs.length){ dots.hidden = true; return; }
  const dv = dl.filter(d => !d.hidden), N = bs.length + 1;
  let cur = 0, tm = null, hold = false;
