@@ -2106,10 +2106,10 @@ const pvHist = (how, url, st) => { try { history[how](st || null, '', url); retu
 function pvEnter(nopush, same){
  const html = document.documentElement, first = !html.classList.contains('pv');
  if(first){ pvY = scrollY; if(!pvParse()) pvHome = location.pathname + location.search + location.hash; }
+ document.title = cur.brand + ' ' + cur.name + ' | Sucesso Select';
  if(!nopush && !same) pvHist('pushState', pvUrl(cur.id, ci), {ss: 1});
  html.classList.add('pv');
  document.getElementById('hd') && document.documentElement.style.setProperty('--hh', document.getElementById('hd').offsetHeight + 'px');
- document.title = cur.brand + ' ' + cur.name + ' | Sucesso Select';
  if(!same) window.scrollTo(0, 0);
 }
 function pvSync(){ if(!cur || !document.documentElement.classList.contains('pv')) return; const u = pvUrl(cur.id, ci); const r = pvParse(); if(r && r.id === cur.id && r.c !== ci) pvHist('replaceState', u, history.state); }
