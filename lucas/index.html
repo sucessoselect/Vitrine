@@ -22,6 +22,8 @@ window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(argume
 var ssC = null; try { ssC = localStorage.getItem('ss-cookies'); } catch(e){}
 gtag('consent', 'default', {analytics_storage: ssC === 'sim' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
 gtag('js', new Date()); gtag('config', 'G-12QY9SV8J4');
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu21tznwgg");
+clarity('consentv2', {ad_Storage: 'denied', analytics_Storage: ssC === 'sim' ? 'granted' : 'denied'});
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2063,7 +2065,9 @@ document.getElementById('sort').addEventListener('change', e => { ord = e.target
 function ssTrack(name, params){ try { if(window.gtag) gtag('event', name, Object.assign({vendedor: (currentSeller()||{}).nome || 'Loja'}, params||{})); } catch(e){} }
 const gaItem = (p, k) => { const c = p.colors[k] || p.colors[0]; return {item_id: (c.ref || p.ref || p.id), item_name: p.name, item_brand: p.brand, item_category: p.cat, item_variant: c.name || '', price: c.price || p.price}; };
 let lastSt = '';
+let clTag = false;
 function trackState(){
+ if(!clTag){ clTag = true; try { if(window.clarity) clarity('set', 'vendedor', (currentSeller()||{}).nome || 'Loja'); } catch(e){} }
  const st = [sec, brand, cat, fam, opp].join('|'); if(st === lastSt) return; const [ps, pb, pc] = lastSt.split('|'); lastSt = st;
  if(brand !== 'Todas' && brand !== pb) ssTrack('select_content', {content_type: 'marca', content_id: brand});
  if(cat !== 'Todos' && cat !== pc) ssTrack('select_content', {content_type: 'categoria', content_id: cat});
@@ -2664,7 +2668,7 @@ drawChips(); draw(); sellerTag(); bagCount(); openFromHash();
 <script>
 (function(){ var b = document.getElementById('ckb'); var v = null; try { v = localStorage.getItem('ss-cookies'); } catch(e){}
  if(!v) b.hidden = false;
- function set(x){ try { localStorage.setItem('ss-cookies', x); } catch(e){} b.hidden = true; if(x === 'sim') gtag('consent', 'update', {analytics_storage: 'granted'}); }
+ function set(x){ try { localStorage.setItem('ss-cookies', x); } catch(e){} b.hidden = true; if(x === 'sim'){ gtag('consent', 'update', {analytics_storage: 'granted'}); try { clarity('consentv2', {ad_Storage: 'denied', analytics_Storage: 'granted'}); } catch(e){} } }
  document.getElementById('ckS').onclick = function(){ set('sim'); }; document.getElementById('ckN').onclick = function(){ set('nao'); };
 })();
 </script>
