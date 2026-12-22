@@ -712,7 +712,7 @@ const SELLERS = {
 };
 const DEFAULT_WHATS = '5531993111022'; // Fernanda (WhatsApp principal) // número usado quando o link não tem vendedor
 function currentSeller(){
- const pth = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,'')).toLowerCase(); const h = SELLERS[pth] ? pth : decodeURIComponent(location.hash.slice(1)).toLowerCase();
+ const pth = decodeURIComponent(location.pathname.split('/')[1] || '').toLowerCase(); const h = SELLERS[pth] ? pth : decodeURIComponent(location.hash.slice(1)).toLowerCase();
  if (SELLERS[h]) { try { localStorage.setItem('ss-seller', h) } catch(e){} return SELLERS[h]; }
  let saved = null; try { saved = localStorage.getItem('ss-seller') } catch(e){}
  return SELLERS[saved] || null;
@@ -2109,6 +2109,65 @@ function ordFn(){
  if(ord==='pop') return (a,b) => popOf(b) - popOf(a) || rkNew(b) - rkNew(a);
  return (a,b) => rkNew(b) - rkNew(a);
 }
+// ---- Endereço próprio para cada página do site: seção, marca, categoria, cor, ordem e busca ----
+const RT_SEC = {m:'masculino', f:'feminino', esp:'tamanhos-especiais', opp:'oportunidades'};
+const RT_ORD = {new:'novidades', pmin:'menor-preco', pmax:'maior-preco', top:'mais-vendidos', pop:'mais-acessados'};
+const slg = s => nrm(s).replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+let rtLock = false, rtFirst = true, RT_PFX = '', RT_T0 = document.title;
+const rtOnlyNew = () => ord==='new' && sec==='all' && brand==='Todas' && cat==='Todos' && fam==='Todas' && !opp;
+function rtUrl(){
+ const seg = [], nw = rtOnlyNew();
+ if(nw) seg.push('novidades');
+ else {
+  if(RT_SEC[sec]) seg.push(RT_SEC[sec]); else if(allv && brand==='Todas') seg.push('todas-as-pecas');
+  if(brand!=='Todas' && brand!==TAB_OPP) seg.push('marca', slg(brand));
+  if(cat!=='Todos') seg.push('categoria', slg(cat));
+ }
+ const sp = new URLSearchParams();
+ if(fam!=='Todas') sp.set('cor', slg(fam));
+ if(opp) sp.set('promocao', '1');
+ if(ord!=='rel' && !nw) sp.set('ordem', RT_ORD[ord] || ord);
+ if(q.trim()) sp.set('busca', q.trim());
+ const qs = sp.toString();
+ return ((RT_PFX + (seg.length ? '/' + seg.join('/') : '')) || '/') + (qs ? '?' + qs : '');
+}
+function rtApply(){
+ const path = location.pathname.split('/').filter(Boolean).map(x => { try { return decodeURIComponent(x).toLowerCase(); } catch(e){ return x.toLowerCase(); } });
+ if(path[0] && SELLERS[path[0]]) path.shift();
+ sec = 'all'; brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; opp = false; allv = false; ord = 'rel'; q = '';
+ const sp = new URLSearchParams(location.search);
+ let i = 0;
+ if(path[i]==='novidades'){ ord = 'new'; i++; }
+ const sk = Object.keys(RT_SEC).find(k => RT_SEC[k]===path[i]);
+ if(sk){ sec = sk; i++; } else if(path[i]==='todas-as-pecas'){ allv = true; i++; }
+ while(i < path.length){
+  if(path[i]==='marca' && path[i+1]){ const b = [...new Set(products.map(p => p.brand))].find(x => slg(x)===path[i+1]); if(b) brand = b; i += 2; }
+  else if(path[i]==='categoria' && path[i+1]){ const c = [...new Set(products.map(p => p.cat))].find(x => slg(x)===path[i+1]); if(c) cat = c; i += 2; }
+  else i++;
+ }
+ const cr = sp.get('cor'); if(cr){ const f = Object.keys(famHex).find(x => slg(x)===cr); if(f) fam = f; }
+ if(sp.get('promocao')) opp = true;
+ const o = sp.get('ordem'); if(o){ const k = Object.keys(RT_ORD).find(x => RT_ORD[x]===o); if(k) ord = k; }
+ q = sp.get('busca') || '';
+ const qi = document.getElementById('q'); if(qi) qi.value = q;
+ const so = document.getElementById('sort'); if(so) so.value = ord;
+}
+function rtTitle(){
+ if(phd.hidden) return RT_T0;
+ const t = rtOnlyNew() && !q.trim() ? 'Novidades' : phT.textContent;
+ return t + ' | Sucesso Select';
+}
+function rtSync(){
+ if(!PV_SITE || rtLock || document.documentElement.classList.contains('pv')) return;
+ document.title = rtTitle(); try { pvTitle = document.title; } catch(e){}
+ const u = rtUrl(), now = location.pathname + location.search;
+ if(u === now){ rtFirst = false; return; }
+ const key = x => { const [pa, qs = ''] = x.split('?'); const sp = new URLSearchParams(qs); sp.delete('busca'); return pa.replace(/\/+$/, '') + '?' + sp; };
+ const soft = rtFirst || (key(u) === key(now) && !/^\/p\//.test(location.pathname));
+ try { history[soft ? 'replaceState' : 'pushState']({rt: 1}, '', u); } catch(e){}
+ if(!soft){ try { if(window.gtag) gtag('event', 'page_view', {page_location: location.href, page_path: u, page_title: document.title}); } catch(e){} }
+ rtFirst = false;
+}
 document.getElementById('sort').addEventListener('change', e => { ord = e.target.value; draw(); goView(); ssTrack('select_content', {content_type:'ordenar', content_id: ord}); });
 
 
@@ -2126,8 +2185,9 @@ function trackState(){
 }
 let srTm; function trackSearch(){ clearTimeout(srTm); srTm = setTimeout(() => { if(q.trim().length > 1) ssTrack('search', {search_term: q.trim().toLowerCase()}); }, 1500); }
 function draw(){
- trackState();
- if(document.documentElement.classList.contains('pv')) toList();
+ trackState(); draw0(); rtSync(); }
+function draw0(){
+ if(document.documentElement.classList.contains('pv')){ if(PV_SITE) pvLeave(false); else toList(); }
  drawTogs(); document.documentElement.classList.toggle('inb', brand!=='Todas');
  const t = q.trim().toLowerCase();
  const list = products.filter(p => byBrand(p) && byCat(p) &&
@@ -2244,7 +2304,7 @@ function close(){
  pvLeave(true); pvHist('replaceState', pvHomeUrl());
 }
 function toList(){ pvLeave(false); pvHist('pushState', pvHomeUrl(), {ss: 1}); }
-window.addEventListener('popstate', () => { if(zm.el.classList.contains('on')){ zmClose(true); return; } const r = pvParse(); if(r){ open(r.id, r.c, true, true); } else pvLeave(true); });
+window.addEventListener('popstate', () => { if(zm.el.classList.contains('on')){ zmClose(true); return; } const r = pvParse(); if(r){ open(r.id, r.c, true, true); return; } const wasPv = document.documentElement.classList.contains('pv'); pvLeave(true); if(PV_SITE){ rtLock = true; rtApply(); drawChips(); draw(); rtLock = false; rtSync(); if(!wasPv) window.scrollTo(0, 0); } });
 
 // ---- Zoom das fotos ----
 const zm = {el: document.getElementById('zm'), img: document.getElementById('zmI'), list: [], i: 0, z: false, pushed: false};
@@ -2402,7 +2462,7 @@ chips.addEventListener('click', e => {
  sec = b.dataset.s; brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; allv = sec==='all';
  drawChips(); draw(); goView();
 });
-document.getElementById('logoBtn').addEventListener('click', () => { sec = 'all'; brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; allv = false; opp = false; q = ''; document.getElementById('q').value = ''; drawChips(); draw(); window.scrollTo({top:0, behavior:'smooth'}); });
+document.getElementById('logoBtn').addEventListener('click', () => { sec = 'all'; brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; allv = false; opp = false; q = ''; ord = 'rel'; document.getElementById('sort').value = 'rel'; document.getElementById('q').value = ''; drawChips(); draw(); window.scrollTo({top:0, behavior:'smooth'}); });
 document.getElementById('heroAll').addEventListener('click', () => { sec = 'all'; brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; allv = true; drawChips(); draw(); goView(); });
 document.getElementById('srBtn').addEventListener('click', () => { const on = document.documentElement.classList.toggle('sro'); if(on) document.getElementById('q').focus(); });
 // Avisos do topo (1)
@@ -2672,10 +2732,10 @@ const DESTAQUES = [];
 })();
 // ---- Novidades: últimas peças adicionadas (maior add primeiro) ----
 (function(){
- const sec = document.getElementById('nov'), tr = document.getElementById('nvT');
- if(!sec) return;
+ const nvSec = document.getElementById('nov'), tr = document.getElementById('nvT');
+ if(!nvSec) return;
  const list = products.map((p,i) => ({p,i})).filter(o => o.p.add).sort((a,b) => (b.p.add - a.p.add) || (b.i - a.i)).slice(0, 14);
- if(!list.length){ sec.hidden = true; return; }
+ if(!list.length){ nvSec.hidden = true; return; }
  const top = list[0].p.add;
  tr.innerHTML = list.map(({p}) => { const nk = p.colors.findIndex(c => c._new), k = nk >= 0 ? nk : 0, c = p.colors[k];
   const lab = nk >= 0 ? 'Nova cor' : 'Novo';
@@ -2684,7 +2744,7 @@ const DESTAQUES = [];
  const step = () => Math.max(tr.clientWidth * .8, 200);
  document.getElementById('nvP').addEventListener('click', () => tr.scrollBy({left:-step()}));
  document.getElementById('nvN').addEventListener('click', () => tr.scrollBy({left:step()}));
- document.getElementById('nvAll').addEventListener('click', () => { const so = document.getElementById('sort'); so.value = 'new'; so.dispatchEvent(new Event('change')); setTimeout(() => { const g = document.querySelector('.fbar'); if(g) window.scrollTo({top: g.getBoundingClientRect().top + scrollY - 120, behavior:'smooth'}); }, 60); });
+ document.getElementById('nvAll').addEventListener('click', () => { sec = 'all'; brand = 'Todas'; cat = 'Todos'; fam = 'Todas'; opp = false; allv = false; q = ''; document.getElementById('q').value = ''; drawChips(); const so = document.getElementById('sort'); so.value = 'new'; so.dispatchEvent(new Event('change')); setTimeout(() => { const g = document.querySelector('.fbar'); if(g) window.scrollTo({top: g.getBoundingClientRect().top + scrollY - 120, behavior:'smooth'}); }, 60); });
 })();
 // ---- Modo só visualização: link terminado em #vitrine ----
 if(decodeURIComponent(location.hash.slice(1)).toLowerCase() === 'vitrine'){
@@ -2702,7 +2762,8 @@ if(decodeURIComponent(location.hash.slice(1)).toLowerCase() === 'vitrine'){
  hero.prepend(s);
  const f = document.querySelector('footer .wrap'); if(f) f.insertAdjacentHTML('afterbegin', '<span class="xf">Boas festas! </span>');
 })();
-drawChips(); draw(); sellerTag(); bagCount(); openFromHash();
+if(PV_SITE){ const s1 = (location.pathname.split('/')[1] || '').toLowerCase(); RT_PFX = SELLERS[s1] ? '/' + s1 : ''; if(!pvParse()) rtApply(); else rtLock = true; }
+ drawChips(); draw(); rtLock = false; sellerTag(); bagCount(); openFromHash();
 // ---- Aviso de mudança de endereço (aparece só na vitrine do Claude) ----
 (function(){
  if(PV_SITE) return;
