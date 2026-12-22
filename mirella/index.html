@@ -1876,7 +1876,7 @@ const ALIAS = {};
 (function(){
  const out = [], by = {};
  products.forEach(p => {
-  p.colors.forEach(c => { if(c.price == null){ c.price = p.price; if(p.oldPrice) c.oldPrice = p.oldPrice; } });
+  if(p.nk != null && p.colors[p.nk]) p.colors[p.nk]._new = 1; p.colors.forEach(c => { if(c.price == null){ c.price = p.price; if(p.oldPrice) c.oldPrice = p.oldPrice; } });
   const key = (p.ref && !p.sep) ? p.brand + '|' + p.ref + '|' + (p.gen || '') : '';
   const m = key && by[key];
   ALIAS[p.id] = {p: m || p, cols: p.colors.slice()};
@@ -2676,9 +2676,9 @@ const DESTAQUES = [];
  const list = products.map((p,i) => ({p,i})).filter(o => o.p.add).sort((a,b) => (b.p.add - a.p.add) || (b.i - a.i)).slice(0, 14);
  if(!list.length){ sec.hidden = true; return; }
  const top = list[0].p.add;
- tr.innerHTML = list.map(({p}) => { const k = (p.nk != null && p.colors[p.nk]) ? p.nk : 0, c = p.colors[k];
-  const lab = p.nk != null ? 'Nova cor' : 'Novo';
-  return `<button type="button" class="nvc" data-id="${esc(p.id)}" data-k="${k}" aria-label="${esc(lab)}: ${esc(p.name)}, ${esc(brl(c.price))}"><div class="nvi"><img src="${esc(src(c.imgs[0]))}" alt="" loading="lazy"><span class="nvb${p.nk != null ? ' cr' : ''}">${lab}</span></div><div class="nvd"><span class="b">${esc(p.brand)}</span><span class="n">${esc(p.name)}</span><span class="p">${priceHTML(c)}</span></div></button>`; }).join('');
+ tr.innerHTML = list.map(({p}) => { const nk = p.colors.findIndex(c => c._new), k = nk >= 0 ? nk : 0, c = p.colors[k];
+  const lab = nk >= 0 ? 'Nova cor' : 'Novo';
+  return `<button type="button" class="nvc" data-id="${esc(p.id)}" data-k="${k}" aria-label="${esc(lab)}: ${esc(p.name)}, ${esc(brl(c.price))}"><div class="nvi"><img src="${esc(src(c.imgs[0]))}" alt="" loading="lazy"><span class="nvb${nk >= 0 ? ' cr' : ''}">${lab}</span></div><div class="nvd"><span class="b">${esc(p.brand)}</span><span class="n">${esc(p.name)}</span><span class="p">${priceHTML(c)}</span></div></button>`; }).join('');
  tr.addEventListener('click', e => { const c = e.target.closest('.nvc'); if(!c) return; try { if(window.gtag) gtag('event','novidades_click',{item_id:c.dataset.id}); } catch(_){} open(c.dataset.id, +c.dataset.k, true); });
  const step = () => Math.max(tr.clientWidth * .8, 200);
  document.getElementById('nvP').addEventListener('click', () => tr.scrollBy({left:-step()}));
