@@ -555,6 +555,43 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
 }
 
 /* ---- Banner de Natal ---- */
+.hbnr.cb{background:radial-gradient(90% 120% at 78% 40%,#123a8c 0%,#0b1f4d 45%,#060d22 100%);color:#fff;text-align:left;overflow:hidden}
+.cb .cbin{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:3vw;padding:0 max(5vw,22px)}
+.cb .cbk{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#111;background:var(--gold);padding:7px 10px;border-radius:4px}
+.cb h3{font:800 clamp(26px,3.6vw,54px)/1.02 Archivo,Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:14px 0 8px}
+.cb h3 em{font-style:normal;color:var(--gold)}
+.cb .cbp{font:500 clamp(13px,1.2vw,17px)/1.4 Inter,system-ui,sans-serif;color:#c9d3ea}
+.cb .cbp s{color:#8e9bbb}
+.cb .cbv{display:block;font:800 clamp(30px,4.2vw,64px)/1 Archivo,Inter,system-ui,sans-serif;color:#fff;margin:10px 0 4px}
+.cb .cbv small{font-size:.38em;font-weight:600;color:#c9d3ea;margin-right:6px;vertical-align:.5em}
+.cb .cbt{display:flex;gap:8px;margin:12px 0 16px}
+.cb .cbt span{min-width:54px;text-align:center;padding:7px 6px 6px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:800 20px/1 Inter,system-ui,sans-serif}
+.cb .cbt span i{display:block;font:600 9px/1.6 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fb0d4;font-style:normal}
+.cb .cbc{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--gold);color:#111;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cb .cbim{position:relative;height:80%;display:flex;align-items:center;justify-content:center}
+.cb .cbim{gap:9%}.cb .cbim img{position:relative;flex:none;width:42%;height:auto;aspect-ratio:4/5;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);object-fit:cover;background:#fff}
+.cb .cbim img:first-child{transform:translateY(-4%) rotate(-4deg)}
+.cb .cbim img:last-child{transform:translateY(4%) rotate(4deg)}
+.cb .cbplus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font:800 30px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+@media(max-width:700px){.cb .cbin{grid-template-columns:1fr;align-content:center;gap:8px;padding:16px 18px}.cb .cbim{position:absolute;right:10px;top:auto;bottom:24%;width:40%;height:40%}.cb .cbn{display:none}.cb h3{margin:10px 0 4px}.cb .cbplus{width:36px;height:36px;font-size:20px}.cb .cbtx{position:relative;z-index:3;max-width:64%}.cb .cbt span{min-width:40px;font-size:15px;padding:5px 4px}.cb .cbt{margin:8px 0 10px}.cb .cbc{padding:9px 13px;font-size:11px}.cb .cbk{font-size:9px;padding:5px 7px}.cb .cbtx{max-width:100%}}
+.dcombo{margin:16px 0 6px;border:1.5px solid var(--gold);border-radius:14px;padding:14px 14px 12px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.dcombo .dch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dcombo .dck{font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#111;background:var(--gold);padding:6px 9px;border-radius:4px}
+.dcombo .dct{font:600 12px Inter,system-ui,sans-serif;color:#8a6a2c}
+.dcombo h4{font:700 16px/1.3 Inter,system-ui,sans-serif;margin:10px 0 10px}
+.dcombo .dci{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.dcombo .dcp{display:flex;gap:8px;align-items:center;min-width:0}
+.dcombo .dcp img{width:56px;height:70px;object-fit:cover;border-radius:8px;background:#f4f3f0;flex:none}
+.dcombo .dcp b{display:block;font:600 12.5px/1.25 Inter,system-ui,sans-serif}
+.dcombo .dcp span{font:500 12px Inter,system-ui,sans-serif;color:#777}
+.dcombo .dcpl{font:800 20px Inter,system-ui,sans-serif;color:#b08a3e}
+.dcombo select{margin-top:4px;width:100%;font:500 12px Inter,system-ui,sans-serif;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.dcombo .dcv{margin:12px 0 10px;font:500 13px Inter,system-ui,sans-serif;color:#555}
+.dcombo .dcv s{color:#999}.dcombo .dcv b{font:800 22px Inter,system-ui,sans-serif;color:#111;margin:0 6px}.dcombo .dcv em{font-style:normal;font-weight:700;color:#1f8a4c}
+.dcombo .dcb{width:100%;min-height:46px;border:0;border-radius:999px;background:#111;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+.dcombo .dcb:hover{background:#333}
+.bagcombo{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fffaf0;border:1px solid var(--gold);font:600 13px Inter,system-ui,sans-serif}
+.bagcombo b{color:#1f8a4c;white-space:nowrap}
 .hbnr.xb{background:radial-gradient(75% 110% at 22% 55%,#c41e33 0%,#9c1325 42%,#6e0915 80%,#58060f 100%);color:#fff;text-align:left;overflow:hidden}
 .xb .xcv{position:absolute;top:0;right:0;height:100%;width:66%;pointer-events:none}
 .xb .xfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -642,7 +679,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   <h2>Sucesso Select</h2>
   <p>Conheça os modelos e os valores da loja. Gostou de alguma peça? Toque nela e fale com o nosso vendedor para consultar tamanhos e fechar a compra.</p>
   <button type="button" class="hcta" id="heroAll">Ver todas as peças</button>
- </div><button type="button" class="hbnr xb" id="xmasB" data-act="all" aria-label="Feliz Natal — Sucesso Select — escolher presentes" tabindex="-1"><canvas class="xcv" aria-hidden="true"></canvas><span class="xfx" aria-hidden="true"></span><span class="xin"><span class="xt"><span class="xk2 xg">Sucesso Select</span><h3 class="xg">Feliz Natal</h3><span class="xs2 xg">Presente de sucesso é Sucesso Select</span><p>Lacoste, Fred Perry, Diesel, Plein Sport e muito mais. Escolha aqui e o nosso vendedor separa o presente para você.</p><span class="xc">Escolher presentes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></button><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Feliz Natal" aria-pressed="false"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><main class="wrap">
+ </div><button type="button" class="hbnr cb" id="comboB" data-combo="1" aria-label="Combo de fim de ano: Mizuno Wave Stratos LS e Slide Mizuno Wave por R$ 999,00 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Wave Stratos <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Tênis Mizuno Wave Stratos LS + Slide Mizuno Wave. </span>De <s id="cbDe"></s></span><span class="cbv"><small>por</small>R$ 999,00</span><span class="cbt" id="cbT"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img id="cbI1" alt=""><img id="cbI2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr xb" id="xmasB" data-act="all" aria-label="Feliz Natal — Sucesso Select — escolher presentes" tabindex="-1"><canvas class="xcv" aria-hidden="true"></canvas><span class="xfx" aria-hidden="true"></span><span class="xin"><span class="xt"><span class="xk2 xg">Sucesso Select</span><h3 class="xg">Feliz Natal</h3><span class="xs2 xg">Presente de sucesso é Sucesso Select</span><p>Lacoste, Fred Perry, Diesel, Plein Sport e muito mais. Escolha aqui e o nosso vendedor separa o presente para você.</p><span class="xc">Escolher presentes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></button><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Combo de fim de ano" aria-pressed="false"></button><button type="button" aria-label="Feliz Natal" aria-pressed="false"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><main class="wrap">
  <section class="nov" id="nov" aria-label="Novidades na vitrine"><div class="nvh"><div><span class="nvk"><i></i>Novidades</span><h2>Acabou de chegar na vitrine</h2><p>As últimas peças e cores que entraram na loja.</p></div><div class="nvr"><button type="button" class="nva" id="nvP" aria-label="Novidades anteriores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="nva" id="nvN" aria-label="Mais novidades"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="nvall" id="nvAll">Ver todas as novidades</button></div></div><div class="nvt" id="nvT"></div></section>
  <section class="sug" id="sug" aria-label="Sugestões para você"><h2>Sugestões para você</h2><div class="strack" id="strack"></div><div class="sdots" id="sdots"></div></section>
  <div class="phd" id="phd" hidden><nav class="pcats" id="pcats" aria-label="Categorias"></nav><h1 id="phT"></h1></div>
@@ -664,7 +701,8 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   <div class="info">
    <div class="brand" id="dBrand"></div>
    <h2 id="dName"></h2>
-   <div class="price" id="dPrice"></div>    <div class="lastd" id="dLast" hidden>Última peça disponível</div>
+   <div class="price" id="dPrice"></div>
+    <div class="dcombo" id="dCombo" hidden></div>    <div class="lastd" id="dLast" hidden>Última peça disponível</div>
    <div id="dColors"></div>
    <div class="dsz" id="dSize"></div>
    <button type="button" class="lkjump" id="lkJump" hidden></button>
@@ -2249,6 +2287,7 @@ const dlg = document.getElementById('dlg');
 let cur = null, ci = 0, ii = 0, curVis = [];
 function render(){
  const p = cur, c = p.colors[ci];
+ try { if(window.COMBO) comboBox(); } catch(e){}
  const img = document.getElementById('dImg');
  img.src = src(c.imgs[ii]); img.alt = p.brand+' '+p.name+' '+c.name;
  document.getElementById('dName').textContent = p.name;
@@ -2270,6 +2309,7 @@ function render(){
  { const it = bag.find(b => b.id===p.id && b.c===ci); if(it && !csz) csz = it.t || ''; drawSize(); document.getElementById('dAddT').textContent = it ? ((it.t||'') !== csz ? 'Atualizar tamanho na sacola' : 'Na sacola ✓') : 'Adicionar à sacola'; }
 }
 function open(id, k, all, nopush){
+ window.comboOther = 0;
  const was = cur && document.documentElement.classList.contains('pv') ? cur.id + '-' + ci : null;
  cur = products.find(x => x.id === id); if(!cur) return; ssTrack('view_item', {currency:'BRL', items:[gaItem(cur, k||0)]}); csz = ''; curVis = all ? cur.colors.map((c,i)=>i).filter(i => !cur.colors[i].espOnly || sec==='esp' || i===k) : visIdx(cur); ci = (k!=null && cur.colors[k]) ? k : curVis[0]; ii = 0;
  document.getElementById('dBrand').classList.toggle('grife', isG(cur.brand));
@@ -2541,7 +2581,9 @@ function drawBag(){
   const zs = sizesOf(p, c);
   return `<div class="bi"><img src="${esc(src(c.imgs[0]))}" alt=""><div class="bt"><div class="brand">${esc(p.brand)}</div><div class="name">${esc(p.name)}</div><div class="bc">${c.name ? esc(c.name)+' · ' : ''}<b>${esc(brl(c.price))}</b></div>${zs.length ? `<select class="bsz" data-i="${i}" aria-label="Tamanho desejado"><option value="">Tamanho: escolher</option>${zs.map(z => `<option value="${esc(z)}"${z===b.t?' selected':''}>Tamanho ${esc(z)}</option>`).join('')}</select>` : ''}</div><button class="rm" data-i="${i}" aria-label="Remover">×</button></div>`; }).join('');
  const total = bag.reduce((t,b) => t + products.find(x=>x.id===b.id).colors[b.c].price, 0);
- document.getElementById('bagTotal').textContent = brl(total);
+ const cdisc = window.COMBO ? comboBag() : 0; const total2 = total - cdisc;
+ document.getElementById('bagTotal').textContent = brl(total2);
+ let bc = document.getElementById('bagCombo'); if(!bc){ bc = document.createElement('div'); bc.id = 'bagCombo'; bc.className = 'bagcombo'; document.getElementById('bagTotal').parentNode.before(bc); } bc.hidden = !cdisc; if(cdisc) bc.innerHTML = `<span>${COMBO.name}: Wave Stratos + Slide Wave por ${brl(COMBO.price)}</span><b>− ${brl(cdisc)}</b>`;
  const lines = bag.map((b,i) => { const p = products.find(x=>x.id===b.id), c = p.colors[b.c], r = c.ref || p.ref, zs = sizesOf(p, c);
   return [`${i+1}. ${p.brand} · ${p.name}`,
    (c.name ? 'Cor: '+c.name : '') + (c.name && r ? ' · ' : '') + (r ? 'Ref. '+r : ''),
@@ -2549,7 +2591,7 @@ function drawBag(){
    'Valor: ' + brl(c.price),
    `${BASE}p/${p.id}-${b.c}`].filter(Boolean).join('\n'); });
  const anyT = bag.some(b => b.t), anyZ = bag.some(b => { const q = products.find(x=>x.id===b.id); return sizesOf(q, q.colors[b.c]).length; });
- const msg = `${greet()}! Vi estas peças na vitrine da Sucesso Select e tenho interesse:\n\n${lines.join('\n\n')}\n\nTotal: ${brl(total)} (${bag.length === 1 ? '1 peça' : bag.length + ' peças'})`
+ const msg = `${greet()}! Vi estas peças na vitrine da Sucesso Select e tenho interesse:\n\n${lines.join('\n\n')}${cdisc ? `\n\n${COMBO.name} (válido até 31/12 às 18h): Wave Stratos LS + Slide Wave por ${brl(COMBO.price)} · desconto de ${brl(cdisc)}` : ''}\n\nTotal: ${brl(total2)} (${bag.length === 1 ? '1 peça' : bag.length + ' peças'})`
   + (anyT ? '\n\nOs tamanhos acima são a minha preferência. Pode conferir a disponibilidade, por favor?' : anyZ ? '\n\nPode me ajudar com os tamanhos e conferir a disponibilidade, por favor?' : '');
  document.getElementById('bagSend').href = 'https://wa.me/'+((sel && sel.whats) || DEFAULT_WHATS)+'?text='+encodeURIComponent(msg);
  document.getElementById('bagWho').textContent = sel ? 'Será enviado para '+sel.nome+', pelo WhatsApp.' : 'Será enviado para o nosso vendedor, pelo WhatsApp.';
@@ -2676,6 +2718,47 @@ function xmasFx(el){
  const cv = el.querySelector('.xcv'); const draw = () => xPine(cv); draw(); let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(draw, 200); });
  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 }
+// ---- Combo de fim de ano: Wave Stratos LS + Slide Wave por R$ 999 (até 31/12/2026 18h) ----
+var COMBO = {ids: ['mz-101185185', 'mz-106171171'], price: 999, end: new Date('2026-12-31T18:00:00-03:00'), name: 'Combo Fim de Ano'};
+var comboOn = () => Date.now() < COMBO.end.getTime() && COMBO.ids.every(id => products.some(p => p.id === id));
+var cP = id => products.find(p => p.id === id);
+var comboDe = () => COMBO.ids.reduce((t, id) => t + cP(id).colors[0].price, 0);
+function comboLeft(){ let ms = Math.max(0, COMBO.end - Date.now()); const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1000); return {d, h, m, s}; }
+var p2 = n => String(n).padStart(2, '0');
+function comboTimerText(){ const t = comboLeft(); return (t.d ? t.d + 'd ' : '') + p2(t.h) + 'h ' + p2(t.m) + 'min ' + p2(t.s) + 's'; }
+var comboOther = 0;
+function comboBox(){
+ const box = document.getElementById('dCombo'); if(!box) return;
+ if(!cur || !comboOn() || !COMBO.ids.includes(cur.id)){ box.hidden = true; return; }
+ const oid = COMBO.ids.find(id => id !== cur.id), o = cP(oid), me = cur.colors[ci] || cur.colors[0];
+ if(comboOther >= o.colors.length) comboOther = 0;
+ const oc = o.colors[comboOther], de = me.price + oc.price, eco = de - COMBO.price;
+ box.hidden = false;
+ box.innerHTML = `<div class="dch"><span class="dck">Combo fim de ano</span><span class="dct" id="dcT">Termina em ${comboTimerText()}</span></div>
+  <h4>Leve o ${esc(cur.name)} + ${esc(o.name)} por R$ 999,00</h4>
+  <div class="dci"><div class="dcp"><img src="${esc(src(me.imgs[0]))}" alt=""><div><b>${esc(cur.name)}</b><span>${esc(me.name)} · esta peça</span></div></div><span class="dcpl">+</span>
+  <div class="dcp"><img id="dcOI" src="${esc(src(oc.imgs[0]))}" alt=""><div><b>${esc(o.name)}</b><select id="dcOC" aria-label="Cor do ${esc(o.name)}">${o.colors.map((c, i) => `<option value="${i}"${i === comboOther ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div></div></div>
+  <div class="dcv">De <s>${brl(de)}</s> por<b>${brl(COMBO.price)}</b><em>Economize ${brl(eco)}</em></div>
+  <button type="button" class="dcb" id="dcB">Quero o combo</button>`;
+ document.getElementById('dcOC').addEventListener('change', e => { comboOther = +e.target.value; comboBox(); });
+ document.getElementById('dcB').addEventListener('click', () => {
+  const add = (id, c, t) => { const k = bag.findIndex(b => b.id === id && b.c === c); if(k < 0){ const it = {id, c, combo: 1}; if(t) it.t = t; bag.push(it); } else { bag[k].combo = 1; if(t) bag[k].t = t; } };
+  bag.forEach(b => { if(COMBO.ids.includes(b.id)) delete b.combo; });
+  add(cur.id, ci, csz); add(oid, comboOther, '');
+  saveBag(); bagCount(); try { syncQadd(); } catch(e){} try { if(window.gtag) gtag('event', 'combo_add', {item_id: cur.id}); } catch(e){}
+  render(); close(); openBag();
+ });
+}
+function comboBag(){ if(!comboOn()) return 0; const its = COMBO.ids.map(id => bag.find(b => b.id === id && b.combo)); if(its.some(x => !x)) return 0; const de = its.reduce((t, b) => t + cP(b.id).colors[b.c].price, 0); return Math.max(0, de - COMBO.price); }
+(function(){
+ const el = document.getElementById('comboB'); if(!el) return;
+ if(!comboOn()){ el.hidden = true; return; }
+ const s1 = cP(COMBO.ids[0]), s2 = cP(COMBO.ids[1]);
+ document.getElementById('cbI1').src = src(s1.colors[0].imgs[0]); document.getElementById('cbI2').src = src(s2.colors[0].imgs[0]);
+ document.getElementById('cbDe').textContent = brl(comboDe());
+ const tt = () => { if(!comboOn()){ el.hidden = true; return; } const t = comboLeft(); document.getElementById('cbT').innerHTML = [[t.d, 'dias'], [t.h, 'horas'], [t.m, 'min'], [t.s, 'seg']].map(([v, l]) => `<span>${p2(v)}<i>${l}</i></span>`).join(''); const dt = document.getElementById('dcT'); if(dt) dt.textContent = 'Termina em ' + comboTimerText(); };
+ tt(); setInterval(tt, 1000);
+})();
 // ---- Banner de lançamento (Mizuno Wave Prophecy 16) ----
 (function(){
  const b0 = document.getElementById('launch'); if(!b0) return;
@@ -2683,7 +2766,7 @@ function xmasFx(el){
  const imgs = {launch:'mz-banner-p16'};
  const all = [...hero.querySelectorAll('.hbnr')], dl = [...dots.querySelectorAll('button')];
  const bs = [];
- all.forEach((el, k) => { if(el.dataset.act){ const d = new Date(); if(d.getMonth() !== 11 || d.getDate() > 25){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => document.getElementById('heroAll').click()); bs.push(el); requestAnimationFrame(() => xmasFx(el)); return; }
+ all.forEach((el, k) => { if(el.dataset.combo){ if(el.hidden){ if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => open(COMBO.ids[0], 0, true)); bs.push(el); return; } if(el.dataset.act){ const d = new Date(); if(d.getMonth() !== 11 || d.getDate() > 25){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => document.getElementById('heroAll').click()); bs.push(el); requestAnimationFrame(() => xmasFx(el)); return; }
  const p = products.find(x => x.id === el.dataset.id); if(!p){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.querySelector('img').src = src(el.dataset.img || imgs[el.id]); el.addEventListener('click', () => open(p.id, 0, true)); bs.push(el); });
  if(!bs.length){ dots.hidden = true; return; }
  const dv = dl.filter(d => !d.hidden), N = bs.length + 1;
@@ -2703,7 +2786,7 @@ function xmasFx(el){
  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; moved = false; }, {passive:true});
  hero.addEventListener('touchend', e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40){ moved = true; show(dx < 0 ? cur + 1 : cur - 1); tick(); } }, {passive:true});
  b.addEventListener('click', e => { if(moved){ e.stopImmediatePropagation(); moved = false; } }, true);
- show(0); tick();
+ show(bs[0] && bs[0].id === 'comboB' ? 1 : 0); tick();
 })();
 // ---- Banner de sugestões ----
 // Peças em destaque (mais procuradas) — ids definidos pela loja
