@@ -28,7 +28,7 @@ clarity('consentv2', {ad_Storage: 'denied', analytics_Storage: ssC === 'sim' ? '
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calma, elegante, de loja masculina de marcas — a peça é a estrela
    IDEA: uma arara de loja vista de frente; o cliente passeia pelas peças
@@ -682,12 +682,224 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
 .mvc .go{display:block;padding:14px 18px;border-radius:999px;background:var(--gold);color:#111;text-decoration:none;font:700 14px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .mvc .st{margin-top:12px;background:none;border:0;color:#a99f8c;font:500 13px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .mvc .u{display:block;margin-top:14px;font:500 12px Inter,system-ui,sans-serif;color:#8c8475;word-break:break-all}
+
+/* ===== Novo visual Sucesso Select (direção D): preto e branco, Inter Tight + Inter ===== */
+:root{color-scheme:light!important;--bg:#fff!important;--soft:#f3f3f3!important;--ink:#0a0a0a!important;--mute:#777!important;--line:#e6e6e6!important;--acc:#0a0a0a!important;--accInk:#fff!important;--lxg:#b9823c;--lxd:'Inter Tight','Inter',system-ui,sans-serif}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#0a0a0a}
+h1,h2,h3{font-family:var(--lxd);font-weight:300;letter-spacing:-.03em}
+h1 b,h2 b,h3 b{font-weight:500}
+.lxl{font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.lxa{display:inline-flex;align-items:center;gap:10px;border:0;border-bottom:1px solid currentColor;background:none;color:inherit;padding:0 0 6px;cursor:pointer}
+.lxa:after{content:"→";letter-spacing:0;font-size:13px}
+.lxbtn{display:flex;align-items:center;justify-content:space-between;width:100%;height:54px;padding:0 20px;border:0;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.lxk{background:#0a0a0a;color:#fff}.lxw{background:#fff;color:#0a0a0a}.lxc{justify-content:center}
+/* avisos */
+.ann{background:#fff!important;border-bottom:1px solid var(--line)}
+.annw{min-height:30px!important}.annt span{font:500 9.5px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#333}
+@media(max-width:860px){.anb{display:none!important}}
+/* cabeçalho branco */
+header.site{background:#fff!important;border-bottom:1px solid var(--line)!important;color:#0a0a0a}
+header.site .ib,header.site .ib:hover{color:#0a0a0a}
+header.site .logo{display:flex;align-items:center;justify-content:center;color:#0a0a0a}
+.lxwm{font:500 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.44em;margin-right:-.44em;white-space:nowrap;color:#0a0a0a}
+.lxwm i{font-style:normal;font-weight:300}
+header.site .logo .lxss{display:none;width:26px;height:auto}
+footer.lxf .xf{display:none}
+.lxmb{display:none}
+.secs .mt{color:#555!important;font-family:Inter,system-ui,sans-serif!important}
+.secs .mt[aria-pressed=true]{color:#0a0a0a!important;border-bottom-color:#0a0a0a!important}
+.secs .mt.opp{color:#555!important}
+.srch{border-bottom-color:#d6d6d6!important;color:#555!important}
+.srch .search,header.site .search{color:#0a0a0a!important}
+.srch .search::placeholder{color:#999!important}
+header.site .city{color:#555!important;border-color:var(--line)!important}
+#seller.sl{color:#0a0a0a!important;text-decoration-color:#bbb!important}
+.bagbtn{background:none!important;border:0!important;color:#0a0a0a!important}
+.bagn{background:#0a0a0a!important;color:#fff!important;font-weight:500!important}
+.brands{background:#fff!important}
+@media(max-width:860px){
+ header.site .top{display:grid!important;grid-template-columns:48px 1fr 48px;align-items:center;padding:0 4px!important;min-height:58px;column-gap:0}
+ .lxmb{display:grid}
+ header.site .logo{grid-column:2;justify-self:center}
+ header.site .hr{grid-column:3;justify-self:end}
+ #chips.secs,#srBtn,#locBtn,header.site .city{display:none!important}
+ header.site .srch{grid-column:1/-1;order:9;margin:0 12px 10px!important}
+ .lxsc .ann{display:none}
+ .lxsc header.site .lxwm{display:none}
+ .lxsc header.site .logo .lxss{display:block}
+ .lxsc header.site .top{min-height:48px}
+ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+@media(min-width:861px){header.site .logo{margin-right:6px}header.site .srch{max-width:220px!important;flex:1 1 160px!important}#chips.secs{gap:clamp(12px,1.6vw,26px)!important}}
+/* home: só aparece na página inicial */
+.hero,#nov,main .sug{display:none!important}
+html:not(.subp) main.wrap,html:not(.subp) #brands{display:none}
+.subp .lxh{display:none}
+.lxh{background:#fff;color:#0a0a0a;max-width:1240px;margin:0 auto}
+.lxhero{position:relative;height:calc(100svh - 88px - 62px);min-height:460px;max-height:860px;overflow:hidden;background:#e3dfde}
+.lxbn{padding:0}.lxbn.lxhero{height:auto;min-height:0;max-height:none;background:#1a120b}.lxbn.lxhero:after{display:none}
+.lxbni{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.lxbni img{display:block;width:100%;height:auto;aspect-ratio:1170/2080;object-fit:cover;animation:lxu .9s ease-out both}
+.lxmb2 .lxbni img{aspect-ratio:1170/1560}
+.lxmb2 .lxbni img[src*=tommy]{aspect-ratio:780/1040}
+@media(min-width:861px){.lxbni img,.lxmb2 .lxbni img,.lxmb2 .lxbni img[src*=tommy]{aspect-ratio:1920/800}}
+.lxmb2{margin-top:88px}
+.lxsr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lxhero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;animation:lxz 1.4s ease-out both}
+.lxhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5))}
+.lxht{position:absolute;left:max(5vw,20px);right:20px;bottom:30px;z-index:1;color:#fff;animation:lxu .8s .3s ease-out both}
+.lxhero h1{font:300 clamp(44px,6vw,84px)/1 var(--lxd);letter-spacing:-.035em;margin:12px 0 22px;color:#fff}
+.lxhero .lxa{color:#fff}
+@keyframes lxz{from{transform:scale(1.05)}to{transform:none}}
+@keyframes lxu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lxbr{overflow:hidden;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lxbt{display:flex;gap:34px;white-space:nowrap;padding:22px 0;width:max-content;animation:lxmq 40s linear infinite}
+.lxbt button{border:0;background:none;padding:0;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#9a9a9a;cursor:pointer}
+.lxbt button.on{color:#0a0a0a}.lxbt i{font-style:normal;color:var(--lxg)}
+@keyframes lxmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lxs{padding-top:80px}
+.lxhd{padding:0 max(5vw,20px);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}
+.lxhd h2{font:300 clamp(28px,3vw,40px)/1.08 var(--lxd);letter-spacing:-.03em}
+.lxnote{padding:0 max(5vw,20px);margin:-10px 0 24px;font:400 13px/1.6 Inter,system-ui,sans-serif;color:var(--mute)}
+.lxg{display:grid;grid-template-columns:1fr 1fr;gap:28px 2px}
+@media(min-width:861px){.lxg{grid-template-columns:repeat(4,1fr)}}
+.lxcard{border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%}
+.lxcard .lxph{display:block;background:var(--soft);aspect-ratio:4/5;position:relative;overflow:hidden}
+.lxcard .lxph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .6s}
+.lxcard:hover .lxph img{transform:scale(1.03)}
+.lxcard .lxt{display:block;padding:12px 12px 0}
+.lxcard .lxb{display:block;font:600 9px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.lxcard .lxnm{display:block;font:400 13.5px/1.35 Inter,system-ui,sans-serif;margin-top:7px;color:#1a1a1a}
+.lxcard .lxpz{display:block;font:400 11.5px/1 Inter,system-ui,sans-serif;margin-top:7px;color:var(--mute)}
+.lxcard .lxpz s{margin-right:6px;color:#aaa}
+.lxtag{position:absolute;left:8px;top:8px;font:500 8.5px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#0a0a0a;padding:5px 7px}
+.lxmore{display:flex;justify-content:center;margin-top:36px}
+.lxpr{margin:88px 16px 0;border:1px solid var(--lxg);padding:5px}
+@media(min-width:861px){.lxpr{max-width:620px;margin-left:auto;margin-right:auto}}
+.lxpi{border:1px solid rgba(185,130,60,.4);padding:32px 18px 24px;text-align:center}
+.lxorn{display:flex;align-items:center;justify-content:center;gap:12px}
+.lxorn:before,.lxorn:after{content:"";width:26px;height:1px;background:#0a0a0a;opacity:.35}
+.lxpr h2{font:300 30px/1.08 var(--lxd);margin:16px 0 24px}
+.lxduo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.lxduo div{background:var(--soft);aspect-ratio:1/1;overflow:hidden;display:flex;align-items:center}
+.lxduo img{width:100%;height:auto;mix-blend-mode:multiply}
+.lxcap{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:22px;font:500 8.5px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.lxpp{display:flex;justify-content:center;align-items:baseline;gap:12px;padding-top:20px;border-top:1px solid var(--line);margin-bottom:22px}
+.lxpp span{font:500 9px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.lxpp b{font:400 26px/1 var(--lxd);letter-spacing:-.02em}
+.lxbd{display:grid;gap:2px}
+@media(min-width:861px){.lxbd{grid-template-columns:1fr 1fr}}
+.lxbd button{display:block;position:relative;height:clamp(220px,30vw,360px);overflow:hidden;background:#222;border:0;padding:0;cursor:pointer;text-align:left;width:100%}
+.lxbd img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(.15) brightness(.8) contrast(1.08);transition:transform .8s}
+.lxbd button:hover img{transform:scale(1.03)}
+.lxbd button:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.72),rgba(10,10,10,0) 72%)}
+.lxbx{position:absolute;left:20px;bottom:24px;z-index:1;color:#fff}
+.lxbx h3{font:300 34px/1 var(--lxd);letter-spacing:-.035em;color:#fff}
+.lxgo{display:inline-flex;gap:10px;margin-top:14px;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:5px;color:#fff}
+.lxgo:after{content:"→";letter-spacing:0}
+.lxn{position:absolute;right:18px;top:18px;z-index:1;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:#fff;opacity:.85}
+.lxct{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 8px;padding:0 max(5vw,20px)}
+@media(min-width:861px){.lxct{grid-template-columns:repeat(6,1fr)}}
+.lxct button{border:0;background:none;padding:0;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-self:start}
+.lxcp{display:block;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
+.lxcp img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.lxct h3{font:400 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;margin-top:11px;text-align:center}
+.lxban{margin-top:88px}
+.lxbp{height:clamp(360px,45vw,560px);overflow:hidden;background:#111}
+.lxbp img{width:100%;height:100%;object-fit:cover;object-position:28% 50%;filter:grayscale(1) contrast(1.05)}
+.lxbtx{padding:22px max(5vw,20px) 0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.lxm{color:var(--mute)}
+.lxban h2{font:300 32px/1 var(--lxd);margin-top:10px}
+.lxcon{margin-top:88px;background:#0a0a0a;color:#fff;padding:48px max(5vw,20px) 40px}
+.lxcon h2{font:300 32px/1.08 var(--lxd);margin:14px 0;color:#fff}
+.lxcon p{font:400 13px/1.6 Inter,system-ui,sans-serif;color:#aaa;margin:0 0 30px;max-width:320px}
+.lxcss{width:30px;height:auto;display:block;margin-bottom:26px}
+@media(min-width:861px){.lxcon .lxbtn{max-width:420px}}
+/* rodapé */
+footer.lxf{border-top:1px solid var(--line);padding:48px 0 36px;color:#0a0a0a;font-size:13px}
+html:not(.subp) footer.lxf{border-top:0}
+.lxfl{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}.lxfl img{width:30px;height:auto}
+.lxfc{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px}
+.lxfc .lxl{color:var(--mute);font-size:8.5px;margin-bottom:4px}
+.lxfc button,.lxfc a{border:0;background:none;padding:0;text-align:left;font:400 13px/1 Inter,system-ui,sans-serif;color:#0a0a0a;cursor:pointer;text-decoration:none}
+.lxleg{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font:400 10.5px/1.6 Inter,system-ui,sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* barra inferior */
+.lxtab{display:none}
+@media(max-width:860px){
+ .lxtab{position:fixed;left:0;right:0;bottom:0;z-index:25;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+ .pv .lxtab{display:none}
+ .pv body{padding-bottom:0}
+}
+.lxtab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;background:none;font:500 8px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#999;position:relative;cursor:pointer}
+.lxtab button.on{color:#0a0a0a}
+.lxtab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.1}
+.lxtn{position:absolute;top:9px;left:57%;font:600 9px/1 Inter,system-ui,sans-serif;color:#0a0a0a}
+@media(max-width:860px){#toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}#ckb{bottom:calc(62px + env(safe-area-inset-bottom))!important;padding-bottom:9px!important}}
+/* menu ☰ */
+.lxmenu{position:fixed;inset:0;z-index:45;background:#fff;color:#0a0a0a;display:flex;flex-direction:column;overflow:auto;animation:lxmi .35s ease-out}
+.lxmenu[hidden]{display:none}
+@keyframes lxmi{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
+.lxmh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;justify-items:center;min-height:58px;padding:0 4px;border-bottom:1px solid var(--line)}
+.lxmh .ib{color:#0a0a0a}
+.lxml{padding:20px max(5vw,20px) 0;display:flex;flex-direction:column}
+.lxml button{border:0;background:none;padding:9px 0;text-align:left;font:300 30px/1.12 var(--lxd);letter-spacing:-.035em;color:#0a0a0a;cursor:pointer}
+.lxml button.sm{font-size:22px;color:#555}
+.lxms{padding:24px max(5vw,20px) 0;border-top:1px solid var(--line);margin-top:22px}
+.lxms .lxl{color:var(--mute);display:block;margin-bottom:14px;font-size:8.5px}
+.lxms div{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lxms button{border:0;background:none;padding:0;text-align:left;font:400 13px/1 Inter,system-ui,sans-serif;color:#0a0a0a;cursor:pointer}
+.lxmf{margin-top:auto;padding:28px max(5vw,20px) 24px}
+.lxsel{display:block;font:400 12px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-bottom:12px}
+.lxsel:empty{display:none}
+.lxmo{overflow:hidden}
+/* listas e grade: preto e branco */
+.phd h1{font:300 clamp(30px,3.6vw,44px)/1.1 var(--lxd)!important;letter-spacing:-.03em!important}
+.ph{border-radius:0!important;background:var(--soft)!important}
+.card.grife .ph::after{display:none!important}
+.card .brand,.card.grife .brand{font:600 9px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.18em!important;color:#0a0a0a!important}
+.gm{color:var(--lxg)!important}
+.card .name{font:400 13.5px/1.35 Inter,system-ui,sans-serif!important;color:#1a1a1a}
+.card .price{font:400 12px/1.3 Inter,system-ui,sans-serif!important;color:var(--mute)!important}
+.card .price .off{color:#0a0a0a!important;font-weight:500!important}
+.qadd{background:rgba(255,255,255,.92)!important;color:#0a0a0a!important;border:1px solid var(--line)!important;width:34px!important;height:34px!important}
+.qadd.on{background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}
+.qadd.on::after{background:#fff!important;color:#0a0a0a!important;border:1px solid #0a0a0a}
+.chip[aria-pressed=true]{background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}
+.ftog b{color:#0a0a0a!important}
+.chip,.fbb,.ftog,.sortw select,#sort{border-radius:0!important}
+.lastb{background:#0a0a0a!important;border-radius:0!important;font-weight:500!important}
+@media(max-width:520px){#grid.grid{gap:24px 2px!important;margin-left:calc(-1 * max(4vw,16px));margin-right:calc(-1 * max(4vw,16px))}#grid .card .brand,#grid .card .name,#grid .card .price,#grid .card .dots{padding-left:10px;padding-right:10px}}
+/* página da peça */
+#dlg .info h2{font:300 clamp(26px,2.6vw,34px)/1.15 var(--lxd)!important;letter-spacing:-.03em}
+#dlg .info .price{font:400 20px/1.3 Inter,system-ui,sans-serif!important}
+#dlg .brand{font:600 10px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#0a0a0a!important}
+.wa{background:#0a0a0a!important;color:#fff!important;border:0!important;border-radius:0!important;font:500 12px/1 Inter,system-ui,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;min-height:54px!important}
+.dwa,.pvsh{border-radius:0!important}
+.dwa{border-color:#0a0a0a!important;color:#0a0a0a!important}
+.dwa svg{color:#1f9d55}
+#bagSend{border-radius:0!important}
+#cols{gap:10px!important;align-items:center;padding:6px 2px 4px!important;flex-wrap:wrap!important;overflow:visible!important}
+#cols .chip.lxdot{font-size:0!important;width:30px;height:30px;min-height:0!important;padding:0!important;border:0!important;background:none!important;border-radius:50%!important;display:grid;place-items:center;flex:none}
+#cols .chip.lxdot .dot{width:22px;height:22px;margin:0;border:1px solid #cfcfcf}
+#cols .chip.lxdot[aria-pressed=true]{background:none!important;box-shadow:0 0 0 1px #0a0a0a}
+#cols .chip.lxall{font:500 10px/1 Inter,system-ui,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;min-height:30px!important;padding:0 12px!important}
+.bagnote,.dsz{display:none!important}
+/* cores da peça: discretas */
+#dColors .lbl{font:400 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--mute);margin:18px 0 10px}
+#dColors .lbl b{color:#0a0a0a;font-weight:500}
+#dColors .swr{gap:0}
+#dColors .swa{display:none!important}
+#dColors .sws{gap:12px;padding:4px 5px}
+#dlg .desc{font-size:14.5px!important;line-height:1.65!important}
+#dColors .sw{width:22px;height:22px;border:1px solid #cfcfcf;box-shadow:none}
+#dColors .sw[aria-pressed=true]{outline:1px solid #0a0a0a;outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="ann" aria-label="Avisos"><div class="wrap annw"><button type="button" class="anb" data-d="-1" aria-label="Aviso anterior"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><p class="annt" id="annT" aria-live="polite"><span class="on">Nossa vitrine, onde você estiver</span><span>Gostou de uma peça? Fale com o nosso vendedor e consulte os tamanhos</span><span>Rua Guajajaras, 1555 · Barro Preto · Belo Horizonte</span></p><button type="button" class="anb" data-d="1" aria-label="Próximo aviso"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+<div class="ann" aria-label="Avisos"><div class="wrap annw"><button type="button" class="anb" data-d="-1" aria-label="Aviso anterior"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><p class="annt" id="annT" aria-live="polite"><span class="on lxpromo">Prophecy LS + Slide Wave — R$ 1.199,99 até 31.12</span><span>Atendimento pessoal pelo WhatsApp</span><span>Rua Guajajaras, 1555 · Barro Preto · BH</span></p><button type="button" class="anb" data-d="1" aria-label="Próximo aviso"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
 <header class="site" id="hd"><div class="wrap top">
- <button type="button" class="logo" id="logoBtn" aria-label="Sucesso Select — página inicial"><img src="/img/logo.jpg" alt="Sucesso Select"></button>
+ <button type="button" class="ib lxmb" id="mnBtn" aria-label="Abrir menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+ <button type="button" class="logo" id="logoBtn" aria-label="Sucesso Select — página inicial"><span class="lxwm">SUCESSO <i>SELECT</i></span><img class="lxss" src="/img/logo-ss.png" alt=""></button>
  <nav class="secs" id="chips" aria-label="Seções"></nav>
  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="search" id="q" type="search" placeholder="Buscar" aria-label="Buscar peça, marca, cor ou referência"></label>
  <div class="hr"><button type="button" class="ib" id="srBtn" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="ib" id="locBtn" aria-label="Endereço da loja" title="Nossa loja"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></button><div class="city" id="seller">Belo Horizonte · MG</div><button class="bagbtn" id="bagBtn" aria-label="Abrir sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bagn" id="bagN" hidden>0</span></button></div>
@@ -698,7 +910,31 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   <h2>Sucesso Select</h2>
   <p>Conheça os modelos e os valores da loja. Gostou de alguma peça? Toque nela e fale com o nosso vendedor para consultar tamanhos e fechar a compra.</p>
   <button type="button" class="hcta" id="heroAll">Ver todas as peças</button>
- </div><button type="button" class="hbnr cb" id="comboB" data-combo="stratos" data-open="mz-101185185" aria-label="Combo de fim de ano: Mizuno Wave Stratos LS e Slide Mizuno Wave por R$ 999,00 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Wave Stratos <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Tênis Mizuno Wave Stratos LS + Slide Mizuno Wave. </span>De <s class="cbde"></s></span><span class="cbv"><small>por</small>R$ 999,00</span><span class="cbt"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img class="cbi1" alt=""><img class="cbi2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr cb cb2" id="comboLS" data-combo="ls" data-open="mz-102034003" aria-label="Combo de fim de ano: Mizuno Wave Prophecy LS e Slide Mizuno Wave por R$ 1.199,99 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Prophecy LS <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Qualquer Mizuno Wave Prophecy LS + Slide Mizuno Wave. </span>Economize até <b class="cbeco"></b></span><span class="cbv"><small>por</small>R$ 1.199,99</span><span class="cbt"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img class="cbi1" alt=""><img class="cbi2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr xb" id="xmasB" data-act="all" aria-label="Feliz Natal — Sucesso Select — escolher presentes" tabindex="-1"><canvas class="xcv" aria-hidden="true"></canvas><span class="xfx" aria-hidden="true"></span><span class="xin"><span class="xt"><span class="xk2 xg">Sucesso Select</span><h3 class="xg">Feliz Natal</h3><span class="xs2 xg">Presente de sucesso é Sucesso Select</span><p>Lacoste, Fred Perry, Diesel, Plein Sport e muito mais. Escolha aqui e o nosso vendedor separa o presente para você.</p><span class="xc">Escolher presentes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></button><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Combo Wave Stratos + Slide Wave" aria-pressed="false"></button><button type="button" aria-label="Combo Wave Prophecy LS + Slide Wave" aria-pressed="false"></button><button type="button" aria-label="Feliz Natal" aria-pressed="false"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><main class="wrap">
+ </div><button type="button" class="hbnr cb" id="comboB" data-combo="stratos" data-open="mz-101185185" aria-label="Combo de fim de ano: Mizuno Wave Stratos LS e Slide Mizuno Wave por R$ 999,00 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Wave Stratos <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Tênis Mizuno Wave Stratos LS + Slide Mizuno Wave. </span>De <s class="cbde"></s></span><span class="cbv"><small>por</small>R$ 999,00</span><span class="cbt"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img class="cbi1" alt=""><img class="cbi2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr cb cb2" id="comboLS" data-combo="ls" data-open="mz-102034003" aria-label="Combo de fim de ano: Mizuno Wave Prophecy LS e Slide Mizuno Wave por R$ 1.199,99 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Prophecy LS <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Qualquer Mizuno Wave Prophecy LS + Slide Mizuno Wave. </span>Economize até <b class="cbeco"></b></span><span class="cbv"><small>por</small>R$ 1.199,99</span><span class="cbt"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img class="cbi1" alt=""><img class="cbi2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr xb" id="xmasB" data-act="all" aria-label="Feliz Natal — Sucesso Select — escolher presentes" tabindex="-1"><canvas class="xcv" aria-hidden="true"></canvas><span class="xfx" aria-hidden="true"></span><span class="xin"><span class="xt"><span class="xk2 xg">Sucesso Select</span><h3 class="xg">Feliz Natal</h3><span class="xs2 xg">Presente de sucesso é Sucesso Select</span><p>Lacoste, Fred Perry, Diesel, Plein Sport e muito mais. Escolha aqui e o nosso vendedor separa o presente para você.</p><span class="xc">Escolher presentes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></button><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Combo Wave Stratos + Slide Wave" aria-pressed="false"></button><button type="button" aria-label="Combo Wave Prophecy LS + Slide Wave" aria-pressed="false"></button><button type="button" aria-label="Feliz Natal" aria-pressed="false"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><div class="lxh" id="lxHome">
+ <section class="lxhero lxbn" aria-label="Feliz Ano Novo"><button type="button" class="lxbni" data-go="nov" aria-label="Feliz Ano Novo — Que 2027 seja incrível. Descobrir as novidades"><picture><source media="(min-width:861px)" srcset="/img/bn/ano-novo-d.jpg"><img src="/img/bn/ano-novo-m.jpg" alt="Feliz Ano Novo — Que 2027 seja incrível. Obrigado por estar com a gente em 2026." fetchpriority="high"></picture></button><h1 class="lxsr">Sucesso Select — Feliz Ano Novo. Que 2027 seja incrível.</h1></section>
+ <div class="lxbr" aria-label="Marcas"><div class="lxbt" id="lxBrT"></div></div>
+ <section class="lxs"><div class="lxhd"><h2>Novidades</h2><button type="button" class="lxl lxa" data-go="nov">Ver tudo</button></div><div class="lxg" id="lxNov"></div><div class="lxmore"><button type="button" class="lxl lxa" data-go="nov">Ver novidades</button></div></section>
+ <div class="lxpr" id="lxPromo" hidden><div class="lxpi"><span class="lxl lxorn">Até 31 de dezembro</span><h2>Wave Prophecy LS<br><b>&amp; Slide Wave</b></h2><div class="lxduo"><div><img id="lxPr1" alt=""></div><div><img id="lxPr2" alt=""></div></div><div class="lxcap"><span>Wave Prophecy LS</span><span>Slide Wave</span></div><div class="lxpp"><span>O par</span><b>R$ 1.199,99</b></div><button type="button" class="lxbtn lxk lxc" data-go="open:mz-102034003">Ver o combo</button></div></div>
+ <section class="lxmb2 lxbn"><button type="button" class="lxbni" data-go="brand:Lacoste" aria-label="Lacoste — Leve como o verão. Ver"><picture><source media="(min-width:861px)" srcset="/img/bn/lacoste-d.jpg"><img src="/img/bn/lacoste-m.jpg" alt="Lacoste — Leve como o verão." loading="lazy"></picture></button></section>
+ <section class="lxs" id="lxGrifes"><div class="lxhd"><h2>Grifes <b>internacionais</b></h2></div><p class="lxnote">Poucas lojas no Brasil. Uma delas em Belo Horizonte.</p><div class="lxbd">
+  <button type="button" data-go="brand:Fred Perry"><img data-img="j3301-608-4" alt=""><span class="lxn">01</span><span class="lxbx"><h3>Fred Perry</h3><span class="lxl lxgo">Ver peças</span></span></button>
+  <button type="button" data-go="brand:Plein Sport"><img data-img="ps-mrb2918-2" alt=""><span class="lxn">02</span><span class="lxbx"><h3>Plein Sport</h3><span class="lxl lxgo">Ver peças</span></span></button>
+  <button type="button" data-go="brand:Off-White"><img data-img="ow9100050-blk-4" alt="" style="object-position:50% 40%"><span class="lxn">03</span><span class="lxbx"><h3>Off-White</h3><span class="lxl lxgo">Ver peças</span></span></button>
+  <button type="button" data-go="brand:Diesel"><img data-img="a10607-3" alt=""><span class="lxn">04</span><span class="lxbx"><h3>Diesel</h3><span class="lxl lxgo">Ver peças</span></span></button>
+ </div></section>
+ <section class="lxs"><div class="lxhd"><h2>Compre por <b>categoria</b></h2></div><div class="lxct">
+  <button type="button" data-go="cat:Camisetas"><span class="lxcp"><img data-img="m3417-branca-1" alt=""></span><h3>Camisetas</h3></button>
+  <button type="button" data-go="cat:Polos"><span class="lxcp"><img data-img="k3310-560-1" alt=""></span><h3>Polos</h3></button>
+  <button type="button" data-go="cat:Jaquetas"><span class="lxcp"><img data-img="j3301-608-1" alt=""></span><h3>Jaquetas</h3></button>
+  <button type="button" data-go="cat:Calçados"><span class="lxcp"><img data-img="y03608-1" alt=""></span><h3>Tênis</h3></button>
+  <button type="button" data-go="cat:Acessórios"><span class="lxcp"><img data-img="l3348-102-1" alt=""></span><h3>Acessórios</h3></button>
+  <button type="button" data-go="cat:Relógios"><span class="lxcp"><img data-img="ps-mws0105-1" alt=""></span><h3>Relógios</h3></button>
+ </div></section>
+ <section class="lxmb2 lxbn"><button type="button" class="lxbni" data-go="brand:Tommy" aria-label="Tommy Hilfiger — Rumo ao verão. Ver"><picture><source media="(min-width:861px)" srcset="/img/bn/tommy-d.jpg"><img src="/img/bn/tommy-m.jpg" alt="Tommy Hilfiger — Rumo ao verão." loading="lazy"></picture></button></section>
+ <div class="lxban"><div class="lxbp"><img src="/img/loja.jpg" alt="Fachada da Sucesso Select em Belo Horizonte" loading="lazy"></div><div class="lxbtx"><div><span class="lxl lxm">Belo Horizonte</span><h2>A <b>loja.</b></h2></div><button type="button" class="lxl lxa" data-go="loja">Como chegar</button></div></div>
+ <div class="lxcon"><img class="lxcss" src="/img/logo-ss.png" alt=""><span class="lxl" style="color:#888">Atendimento</span><h2>Um consultor.<br><b>Pelo WhatsApp.</b></h2><p>Monte sua sacola. Nós confirmamos tamanhos e entrega.</p><button type="button" class="lxbtn lxw" data-go="wa"><span id="lxConT">Falar com um consultor</span><span aria-hidden="true">→</span></button></div>
+</div>
+<main class="wrap">
  <section class="nov" id="nov" aria-label="Novidades na vitrine"><div class="nvh"><div><span class="nvk"><i></i>Novidades</span><h2>Acabou de chegar na vitrine</h2><p>As últimas peças e cores que entraram na loja.</p></div><div class="nvr"><button type="button" class="nva" id="nvP" aria-label="Novidades anteriores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="nva" id="nvN" aria-label="Mais novidades"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="nvall" id="nvAll">Ver todas as novidades</button></div></div><div class="nvt" id="nvT"></div></section>
  <section class="sug" id="sug" aria-label="Sugestões para você"><h2>Sugestões para você</h2><div class="strack" id="strack"></div><div class="sdots" id="sdots"></div></section>
  <div class="phd" id="phd" hidden><nav class="pcats" id="pcats" aria-label="Categorias"></nav><h1 id="phT"></h1></div>
@@ -708,7 +944,12 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
  <div class="grid" id="grid"></div>
 </main>
 
-<footer><div class="wrap">Sucesso Select · Revendedor autorizado das marcas · Valores sujeitos a alteração e disponibilidade em loja.</div></footer>
+<footer class="lxf"><div class="wrap"><div class="lxfl"><img src="/img/logo-ss.png" alt=""><span class="lxwm">SUCESSO <i>SELECT</i></span></div>
+ <div class="lxfc"><span class="lxl">Vitrine</span><span class="lxl">Loja</span><button type="button" data-go="nov">Novidades</button><button type="button" data-go="loja">Endereço</button><button type="button" data-go="grifes">Grifes</button><a href="https://www.instagram.com/sucessoselect/" target="_blank" rel="noopener">Instagram</a><button type="button" data-go="all">Todas as peças</button><button type="button" data-go="wa">WhatsApp</button></div>
+ <div class="lxleg"><span>Belo Horizonte, MG</span><span>Revendedor autorizado · valores sujeitos à disponibilidade</span></div></div></footer>
+<nav class="lxtab" id="lxTab" aria-label="Atalhos"><button type="button" data-t="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4z"/></svg>Início</button><button type="button" data-t="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Buscar</button><button type="button" data-t="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lxtn" id="lxTabN" hidden></span>Sacola</button><button type="button" data-t="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8 18.4z"/></svg>WhatsApp</button></nav>
+<div class="lxmenu" id="lxMenu" hidden><div class="lxmh"><button type="button" class="ib" id="mnX" aria-label="Fechar menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="lxwm">SUCESSO <i>SELECT</i></span><span style="width:44px"></span></div>
+ <nav class="lxml" id="lxMl"></nav><div class="lxms"><span class="lxl">Marcas A–Z</span><div id="lxMb"></div></div><div class="lxmf"><span class="lxsel" id="lxSel"></span><button type="button" class="lxbtn lxk" data-go="wa"><span>Falar com um consultor</span><span aria-hidden="true">→</span></button></div></div>
 
 <div class="zm" id="zm" role="dialog" aria-modal="true" aria-label="Foto ampliada"><div class="zmv" id="zmV"><img id="zmI" alt=""></div><span class="zmh" id="zmH">Use a lupa para ampliar a foto</span><button type="button" class="zmb zmx" id="zmX" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="zmb zmp" id="zmP" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="zmb zmn" id="zmN" aria-label="Próxima foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="zmc" id="zmC"></span><div class="zml"><button type="button" class="zmb" id="zmO" aria-label="Diminuir o zoom"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg></button><button type="button" class="zmb" id="zmZ" aria-label="Aumentar o zoom"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg></button></div></div>
 <div class="dlg" id="dlg" role="region" aria-labelledby="dName">
@@ -755,7 +996,15 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
 </div>
 
 <script>{
-  let currentSeller2 = function() {
+  let lxOpen2 = function(u) {
+    const a = document.createElement("a");
+    a.href = u;
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }, currentSeller2 = function() {
     const pth = decodeURIComponent(location.pathname.split("/")[1] || "").toLowerCase();
     const h = SELLERS[pth] ? pth : decodeURIComponent(location.hash.slice(1)).toLowerCase();
     if (SELLERS[h]) {
@@ -912,7 +1161,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
     }));
     const fams = Object.keys(famN).sort((a, b) => famN[b] - famN[a] || a.localeCompare(b, "pt"));
     if (fam !== "Todas" && !fams.includes(fam)) fam = "Todas";
-    colsEl.innerHTML = ["Todas", ...fams].map((f) => '<button class="chip sm" aria-pressed="'.concat(f === fam, '" data-f="').concat(esc(f), '">').concat(f === "Todas" ? "" : '<i class="dot" style="background:'.concat(esc(famHex[f]), '"></i>')).concat(esc(f), "</button>")).join("");
+    colsEl.innerHTML = ["Todas", ...fams].map((f) => '<button class="chip sm'.concat(f === "Todas" ? " lxall" : " lxdot", '" aria-pressed="').concat(f === fam, '" data-f="').concat(esc(f), '" title="').concat(esc(f), '" aria-label="').concat(f === "Todas" ? "Todas as cores" : "Cor " + esc(f), '">').concat(f === "Todas" ? "" : '<i class="dot" style="background:'.concat(esc(famHex[f]), '"></i>')).concat(esc(f), "</button>")).join("");
   }, setOpen2 = function(which) {
     catsEl.hidden = which !== "cat";
     colsEl.hidden = which !== "col";
@@ -1197,7 +1446,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
     document.documentElement.classList.toggle("subp", !home);
     drawPhd2(home, t);
     if (home) {
-      drawHome2(list);
+      grid.innerHTML = "";
       return;
     }
     const gTail = allv && sec === "all" && brand === "Todas" && cat === "Todos" && !t ? '<div class="hback"><button type="button" class="hball" data-home="1">&larr; Voltar \xE0s marcas</button></div>' : "";
@@ -1642,7 +1891,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   }, closeBag2 = function() {
     bagDlg.classList.remove("on");
   }, sizesOf2 = function(p, c) {
-    if (!p) return [];
+    return [];
     if (c && c.sz) return c.sz.slice();
     if (p.cat === "Cal\xE7ados") {
       const a = p.gen === "Feminino" ? 33 : 37, z = p.gen === "Feminino" ? 40 : 45;
@@ -1884,7 +2133,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   }, comboBag2 = function() {
     return comboBagList2().reduce((t, x) => t + x.disc, 0);
   };
-  var currentSeller = currentSeller2, sellerTag = sellerTag2, oppOn = oppOn2, visIdx = visIdx2, fixRef = fixRef2, grayURL = grayURL2, grayfy = grayfy2, drawChips = drawChips2, setOpen = setOpen2, drawTogs = drawTogs2, updMenu = updMenu2, drawBrands = drawBrands2, fbArrows = fbArrows2, fbOpen = fbOpen2, drawPhd = drawPhd2, goView = goView2, rkNew = rkNew2, ed1 = ed12, srOk = srOk2, dHash = dHash2, sellScore = sellScore2, brandRank = brandRank2, addView = addView2, ordFn = ordFn2, rtUrl = rtUrl2, rtApply = rtApply2, rtTitle = rtTitle2, rtSync = rtSync2, ssTrack = ssTrack2, trackState = trackState2, trackSearch = trackSearch2, draw = draw2, draw0 = draw02, cardHTML = cardHTML2, drawHome = drawHome2, hbStep = hbStep2, dWaSync = dWaSync2, render = render2, open = open2, pvParse = pvParse2, pvEnter = pvEnter2, pvSync = pvSync2, pvLeave = pvLeave2, pvHomeUrl = pvHomeUrl2, close = close2, toList = toList2, zmShow = zmShow2, zmOpen = zmOpen2, zmClose = zmClose2, zmStep = zmStep2, zmOrigin = zmOrigin2, zmLv = zmLv2, zmZoom = zmZoom2, pvCount = pvCount2, drawSim = drawSim2, lkGroup = lkGroup2, lkStyle = lkStyle2, lkSlots = lkSlots2, lkHash = lkHash2, lkColor = lkColor2, lkPick = lkPick2, drawLook = drawLook2, cardColor = cardColor2, swArrows = swArrows2, step = step2, bagCount = bagCount2, greet = greet2, drawBag = drawBag2, openBag = openBag2, closeBag = closeBag2, sizesOf = sizesOf2, drawSize = drawSize2, syncQadd = syncQadd2, toast = toast2, openBagFromToast = openBagFromToast2, quickAdd = quickAdd2, openFromHash = openFromHash2, xRng = xRng2, xPine = xPine2, xSnow = xSnow2, xmasFx = xmasFx2, comboLeft = comboLeft2, comboTimerText = comboTimerText2, comboBox = comboBox2, comboBagList = comboBagList2, comboBag = comboBag2;
+  var lxOpen = lxOpen2, currentSeller = currentSeller2, sellerTag = sellerTag2, oppOn = oppOn2, visIdx = visIdx2, fixRef = fixRef2, grayURL = grayURL2, grayfy = grayfy2, drawChips = drawChips2, setOpen = setOpen2, drawTogs = drawTogs2, updMenu = updMenu2, drawBrands = drawBrands2, fbArrows = fbArrows2, fbOpen = fbOpen2, drawPhd = drawPhd2, goView = goView2, rkNew = rkNew2, ed1 = ed12, srOk = srOk2, dHash = dHash2, sellScore = sellScore2, brandRank = brandRank2, addView = addView2, ordFn = ordFn2, rtUrl = rtUrl2, rtApply = rtApply2, rtTitle = rtTitle2, rtSync = rtSync2, ssTrack = ssTrack2, trackState = trackState2, trackSearch = trackSearch2, draw = draw2, draw0 = draw02, cardHTML = cardHTML2, drawHome = drawHome2, hbStep = hbStep2, dWaSync = dWaSync2, render = render2, open = open2, pvParse = pvParse2, pvEnter = pvEnter2, pvSync = pvSync2, pvLeave = pvLeave2, pvHomeUrl = pvHomeUrl2, close = close2, toList = toList2, zmShow = zmShow2, zmOpen = zmOpen2, zmClose = zmClose2, zmStep = zmStep2, zmOrigin = zmOrigin2, zmLv = zmLv2, zmZoom = zmZoom2, pvCount = pvCount2, drawSim = drawSim2, lkGroup = lkGroup2, lkStyle = lkStyle2, lkSlots = lkSlots2, lkHash = lkHash2, lkColor = lkColor2, lkPick = lkPick2, drawLook = drawLook2, cardColor = cardColor2, swArrows = swArrows2, step = step2, bagCount = bagCount2, greet = greet2, drawBag = drawBag2, openBag = openBag2, closeBag = closeBag2, sizesOf = sizesOf2, drawSize = drawSize2, syncQadd = syncQadd2, toast = toast2, openBagFromToast = openBagFromToast2, quickAdd = quickAdd2, openFromHash = openFromHash2, xRng = xRng2, xPine = xPine2, xSnow = xSnow2, xmasFx = xmasFx2, comboLeft = comboLeft2, comboTimerText = comboTimerText2, comboBox = comboBox2, comboBagList = comboBagList2, comboBag = comboBag2;
   const SELLERS = {
     fernanda: { nome: "Fernanda", whats: "5531993111022" },
     lucas: { nome: "Lucas Henrique", whats: "5531975471022" },
@@ -1907,13 +2156,14 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
         if (window.gtag) gtag("event", "generate_lead", { method: "atendimento_topo" });
       } catch (e) {
       }
-      window.open("https://wa.me/" + (s.whats || DEFAULT_WHATS) + "?text=" + encodeURIComponent(greet2() + ", " + s.nome + "! Vim pela vitrine da Sucesso Select."), "_blank", "noopener");
+      lxOpen2("https://wa.me/" + (s.whats || DEFAULT_WHATS) + "?text=" + encodeURIComponent(greet2() + ", " + s.nome + "! Vim pela vitrine da Sucesso Select."));
     } else {
       const b = document.getElementById("locBtn");
       if (b) b.click();
     }
   });
   const products = [
+    { id: "th-thmw0mw45447", add: 71, brand: "Tommy", cat: "Camisetas", name: "Camiseta com Gola com Bordado do Logotipo", ref: "THMW0MW45447", price: 349, desc: "Camiseta em malha de algod\xE3o, com gola careca canelada e logo bordado.", colors: [{ name: "Azul-marinho", hex: "#1c2541", imgs: ["th45447-marinho-1", "th45447-marinho-2", "th45447-marinho-3"] }, { name: "Vermelho", hex: "#c8202f", imgs: ["th45447-vermelho-1", "th45447-vermelho-2", "th45447-vermelho-3"] }, { name: "Branco", hex: "#f4f2ec", imgs: ["th45447-branco-1", "th45447-branco-2", "th45447-branco-3"] }] },
     { id: "ow9100050", add: 52, brand: "Off-White", cat: "Camisetas", name: "Pack Arrows Chest Logo Classic Fit Crew Neck", ref: "OW9100050", price: 799.9, desc: "Pack com tr\xEAs camisetas de gola careca e modelagem classic fit, com o logo Arrows bordado no peito no mesmo tom da malha.", colors: [{ name: "Preto, Caqui e Marrom", hex: "#8a7360", ref: "OW9100050_BSS", imgs: ["ow9100050-bss-2", "ow9100050-bss-1", "ow9100050-bss-3", "ow9100050-bss-4"] }, { name: "Preto", hex: "#111111", ref: "OW9100050_BLK", imgs: ["ow9100050-blk-1", "ow9100050-blk-2", "ow9100050-blk-3", "ow9100050-blk-4"] }] },
     { id: "blck94690", add: 51, brand: "BLCK", cat: "Acess\xF3rios", name: "Bon\xE9 Snapback Side", ref: "94690", price: 219.9, desc: "Bon\xE9 snapback de formato estruturado, com forro de cetim, fecho ajust\xE1vel de alta resist\xEAncia e tag emborrachada na parte traseira.", colors: [{ name: "Preto", hex: "#111111", imgs: ["blck94690-1", "blck94690-2", "blck94690-3"] }] },
     { id: "blck94668", add: 51, brand: "BLCK", cat: "Acess\xF3rios", name: "Bon\xE9 Snapback Dice", ref: "94668", price: 234.9, desc: "Bon\xE9 snapback de formato estruturado, com forro de cetim, fecho ajust\xE1vel de alta resist\xEAncia e tag emborrachada na parte traseira.", colors: [{ name: "Preto", hex: "#111111", ref: "94668", imgs: ["blck94668-1", "blck94668-2", "blck94668-3", "blck94668-4"] }, { name: "Branco", hex: "#ffffff", ref: "94669", imgs: ["blck94669-1", "blck94669-2", "blck94669-3", "blck94669-4"] }] },
@@ -3505,9 +3755,6 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   const tCat = document.getElementById("tCat"), tCol = document.getElementById("tCol");
   tCat.addEventListener("click", () => setOpen2(catsEl.hidden ? "cat" : ""));
   tCol.addEventListener("click", () => setOpen2(colsEl.hidden ? "col" : ""));
-  setTimeout(() => {
-    if (catsEl.hidden && colsEl.hidden) setOpen2("col");
-  }, 0);
   const GRIFES = ["Fred Perry", "Plein Sport", "Off-White", "Diesel"], isG = (b) => GRIFES.includes(b);
   const GMARK = '<svg class="gm" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l1.4 3.6L10 5 6.4 6.4 5 10 3.6 6.4 0 5l3.6-1.4z" fill="currentColor"/></svg>';
   const catSort = (a, b) => (CAT_ORDER.indexOf(a) + 1 || 99) - (CAT_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b, "pt");
@@ -4284,6 +4531,165 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
     };
     tt();
     setInterval(tt, 1e3);
+  })();
+  (function() {
+    const H = document.documentElement, $ = (id) => document.getElementById(id);
+    const ssSrc = typeof ASSETS !== "undefined" && ASSETS["logo-ss"] ? "/_blob/" + ASSETS["logo-ss"] : null;
+    if (ssSrc) document.querySelectorAll('img[src="/img/logo-ss.png"]').forEach((i) => i.src = ssSrc);
+    const ljSrc = typeof ASSETS !== "undefined" && ASSETS["loja"] ? "/_blob/" + ASSETS["loja"] : null;
+    if (ljSrc) document.querySelectorAll('img[src="/img/loja.jpg"]').forEach((i) => i.src = ljSrc);
+    document.querySelectorAll("#lxHome img[data-img]").forEach((i) => {
+      i.src = src(i.dataset.img);
+      i.loading = "lazy";
+    });
+    const BR = ["Fred Perry", "Plein Sport", "Off-White", "Diesel", "Lacoste", "Calvin Klein", "Tommy", "Mizuno", "Oakley", "New Balance", "Adidas", "Nike"].filter((b) => products.some((p) => p.brand === b));
+    const one = BR.map((b) => '<button type="button" data-go="brand:'.concat(esc(b), '"').concat(isG(b) ? ' class="on"' : "", ">").concat(esc(b), "</button><i>\xB7</i>")).join("");
+    $("lxBrT").innerHTML = one + one;
+    function nov() {
+      const list = products.filter((p) => visIdx2(p).length).sort((a, b) => rkNew2(b) - rkNew2(a)).slice(0, 8);
+      $("lxNov").innerHTML = list.map((p) => {
+        const vi = visIdx2(p), nk = vi.find((i) => p.colors[i]._new);
+        const k = nk != null ? nk : vi[0], c = pc(p, k);
+        return '<button type="button" class="lxcard" data-go="open:'.concat(esc(p.id), ":").concat(k, '"><span class="lxph"><img src="').concat(esc(src(p.colors[k].imgs[0])), '" alt="').concat(esc(p.brand + " " + p.name), '" loading="lazy">').concat(nk != null ? '<span class="lxtag">Nova cor</span>' : "", '</span><span class="lxt"><span class="lxb">').concat(esc(p.brand), '</span><span class="lxnm">').concat(esc(p.name), '</span><span class="lxpz">').concat(c.oldPrice ? "<s>".concat(esc(brl(c.oldPrice)), "</s>") : "").concat(esc(brl(c.price)), "</span></span></button>");
+      }).join("");
+    }
+    nov();
+    const pr = $("lxPromo"), cbLs = typeof COMBOS !== "undefined" && COMBOS.find((c) => c.key === "ls");
+    if (pr && cbLs && comboLive() && cP("mz-102392003") && cP(cbLs.slide)) {
+      $("lxPr1").src = src(cP("mz-102392003").colors[0].imgs[0]);
+      $("lxPr2").src = src(cP(cbLs.slide).colors[0].imgs[0]);
+      pr.hidden = false;
+    }
+    if (!(typeof comboLive === "function" && comboLive())) document.querySelectorAll(".lxpromo").forEach((x) => x.textContent = "Nossa vitrine, onde voc\xEA estiver");
+    const waNum = () => {
+      const s = currentSeller2();
+      return s && s.whats || DEFAULT_WHATS;
+    };
+    const openWa = () => {
+      const s = currentSeller2();
+      try {
+        if (window.gtag) gtag("event", "generate_lead", { method: "consultor" });
+      } catch (e) {
+      }
+      lxOpen2("https://wa.me/" + waNum() + "?text=" + encodeURIComponent(greet2() + (s ? ", " + s.nome : "") + "! Vim pela vitrine da Sucesso Select."));
+    };
+    const reset = () => {
+      sec = "all";
+      brand = "Todas";
+      cat = "Todos";
+      fam = "Todas";
+      opp = false;
+      q = "";
+      const qi = $("q");
+      if (qi) qi.value = "";
+    };
+    function go(a) {
+      menu(false);
+      const [t, v, k] = a.split(":");
+      if (t === "brand") {
+        reset();
+        brand = v;
+        allv = false;
+        drawChips2();
+        draw2();
+        window.scrollTo(0, 0);
+      } else if (t === "cat") {
+        reset();
+        cat = v;
+        allv = true;
+        drawChips2();
+        draw2();
+        window.scrollTo(0, 0);
+      } else if (t === "sec") {
+        const b = document.querySelector('#chips button[data-s="' + v + '"]');
+        if (b) b.click();
+        window.scrollTo(0, 0);
+      } else if (t === "all") {
+        reset();
+        allv = true;
+        drawChips2();
+        draw2();
+        window.scrollTo(0, 0);
+      } else if (t === "nov") {
+        const b = $("nvAll");
+        if (b) b.click();
+        window.scrollTo(0, 0);
+      } else if (t === "open") {
+        open2(v, k != null ? +k : 0, true);
+      } else if (t === "home") {
+        $("logoBtn").click();
+      } else if (t === "loja") {
+        const b = $("locBtn");
+        if (b) b.click();
+      } else if (t === "grifes") {
+        if (H.classList.contains("subp")) $("logoBtn").click();
+        setTimeout(() => {
+          const g = $("lxGrifes");
+          if (g) window.scrollTo({ top: g.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
+        }, 60);
+      } else if (t === "wa") openWa();
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-go]");
+      if (!b || !b.closest("#lxHome,#lxMenu,footer.lxf,.lxbr")) return;
+      e.preventDefault();
+      go(b.dataset.go);
+    });
+    const mn = $("lxMenu");
+    function menu(on) {
+      if (!mn) return;
+      mn.hidden = !on;
+      H.classList.toggle("lxmo", on);
+      $("mnBtn").setAttribute("aria-expanded", on);
+      if (on) {
+        const s = currentSeller2();
+        $("lxSel").textContent = s ? "Atendimento: " + s.nome : "";
+      }
+    }
+    $("lxMl").innerHTML = [["nov", "Novidades"], ...SECS.filter(([k]) => k !== "all").map(([k, l]) => ["sec:" + k, l]), ["grifes", "Grifes internacionais"], ["cat:Camisetas", "Camisetas"], ["cat:Polos", "Polos"], ["cat:Jaquetas", "Jaquetas"], ["cat:Cal\xE7ados", "T\xEAnis"], ["cat:Acess\xF3rios", "Acess\xF3rios"], ["all", "Ver tudo"]].map(([g, l], i) => '<button type="button" data-go="'.concat(esc(g), '"').concat(i > 4 ? ' class="sm"' : "", ">").concat(esc(l), "</button>")).join("");
+    $("lxMb").innerHTML = [...new Set(products.map((p) => p.brand))].sort((a, b) => a.localeCompare(b, "pt")).map((b) => '<button type="button" data-go="brand:'.concat(esc(b), '">').concat(esc(b), "</button>")).join("");
+    $("mnBtn").addEventListener("click", () => menu(true));
+    $("mnX").addEventListener("click", () => menu(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mn && !mn.hidden) menu(false);
+    });
+    const tab = $("lxTab");
+    tab.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-t]");
+      if (!b) return;
+      const t = b.dataset.t;
+      if (t === "home") {
+        menu(false);
+        $("logoBtn").click();
+      } else if (t === "search") {
+        menu(false);
+        H.classList.add("sro");
+        window.scrollTo({ top: 0 });
+        setTimeout(() => $("q").focus(), 50);
+      } else if (t === "bag") {
+        menu(false);
+        openBag2();
+      } else if (t === "wa") openWa();
+    });
+    const syncTab = () => {
+      const n = $("bagN"), tn = $("lxTabN");
+      tn.hidden = n.hidden;
+      tn.textContent = n.textContent;
+      tab.querySelector("[data-t=home]").classList.toggle("on", !H.classList.contains("subp"));
+    };
+    new MutationObserver(syncTab).observe($("bagN"), { attributes: true, childList: true, characterData: true, subtree: true });
+    new MutationObserver(syncTab).observe(H, { attributes: true, attributeFilter: ["class"] });
+    syncTab();
+    let sc = false;
+    const onSc = () => {
+      const v = scrollY > 90;
+      if (v !== sc) {
+        sc = v;
+        H.classList.toggle("lxsc", v);
+      }
+    };
+    addEventListener("scroll", onSc, { passive: true });
+    onSc();
   })();
   (function() {
     const b0 = document.getElementById("launch");
