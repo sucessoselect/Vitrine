@@ -590,8 +590,11 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
 .dcombo .dcv s{color:#999}.dcombo .dcv b{font:800 22px Inter,system-ui,sans-serif;color:#111;margin:0 6px}.dcombo .dcv em{font-style:normal;font-weight:700;color:#1f8a4c}
 .dcombo .dcb{width:100%;min-height:46px;border:0;border-radius:999px;background:#111;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
 .dcombo .dcb:hover{background:#333}
-.bagcombo{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fffaf0;border:1px solid var(--gold);font:600 13px Inter,system-ui,sans-serif}
+.bagcombo{display:grid;gap:6px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fffaf0;border:1px solid var(--gold);font:600 13px Inter,system-ui,sans-serif}
 .bagcombo b{color:#1f8a4c;white-space:nowrap}
+.hbnr.cb2{background:radial-gradient(90% 120% at 78% 40%,#4a1f6e 0%,#25103d 45%,#0d0618 100%)}
+.cb .cbp b{color:#fff}
+.dcbx+.dcbx{margin-top:14px;padding-top:14px;border-top:1px dashed var(--gold)}
 .hbnr.xb{background:radial-gradient(75% 110% at 22% 55%,#c41e33 0%,#9c1325 42%,#6e0915 80%,#58060f 100%);color:#fff;text-align:left;overflow:hidden}
 .xb .xcv{position:absolute;top:0;right:0;height:100%;width:66%;pointer-events:none}
 .xb .xfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -679,7 +682,7 @@ html.pv body>:not(.ann):not(#hd):not(#brands):not(#dlg):not(.lmod):not(.toast):n
   <h2>Sucesso Select</h2>
   <p>Conheça os modelos e os valores da loja. Gostou de alguma peça? Toque nela e fale com o nosso vendedor para consultar tamanhos e fechar a compra.</p>
   <button type="button" class="hcta" id="heroAll">Ver todas as peças</button>
- </div><button type="button" class="hbnr cb" id="comboB" data-combo="1" aria-label="Combo de fim de ano: Mizuno Wave Stratos LS e Slide Mizuno Wave por R$ 999,00 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Wave Stratos <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Tênis Mizuno Wave Stratos LS + Slide Mizuno Wave. </span>De <s id="cbDe"></s></span><span class="cbv"><small>por</small>R$ 999,00</span><span class="cbt" id="cbT"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img id="cbI1" alt=""><img id="cbI2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr xb" id="xmasB" data-act="all" aria-label="Feliz Natal — Sucesso Select — escolher presentes" tabindex="-1"><canvas class="xcv" aria-hidden="true"></canvas><span class="xfx" aria-hidden="true"></span><span class="xin"><span class="xt"><span class="xk2 xg">Sucesso Select</span><h3 class="xg">Feliz Natal</h3><span class="xs2 xg">Presente de sucesso é Sucesso Select</span><p>Lacoste, Fred Perry, Diesel, Plein Sport e muito mais. Escolha aqui e o nosso vendedor separa o presente para você.</p><span class="xc">Escolher presentes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></button><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Combo de fim de ano" aria-pressed="false"></button><button type="button" aria-label="Feliz Natal" aria-pressed="false"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><main class="wrap">
+ </div><button type="button" class="hbnr cb" id="comboB" data-combo="stratos" data-open="mz-101185185" aria-label="Combo de fim de ano: Mizuno Wave Stratos LS e Slide Mizuno Wave por R$ 999,00 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Wave Stratos <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Tênis Mizuno Wave Stratos LS + Slide Mizuno Wave. </span>De <s class="cbde"></s></span><span class="cbv"><small>por</small>R$ 999,00</span><span class="cbt"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img class="cbi1" alt=""><img class="cbi2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr cb cb2" id="comboLS" data-combo="ls" data-open="mz-102034003" aria-label="Combo de fim de ano: Mizuno Wave Prophecy LS e Slide Mizuno Wave por R$ 1.199,99 — ver oferta" tabindex="-1"><span class="cbin"><span class="cbtx"><span class="cbk">Oferta de fim de ano · até 31/12 às 18h</span><h3>Prophecy LS <em>+</em> Slide Wave</h3><span class="cbp"><span class="cbn">Qualquer Mizuno Wave Prophecy LS + Slide Mizuno Wave. </span>Economize até <b class="cbeco"></b></span><span class="cbv"><small>por</small>R$ 1.199,99</span><span class="cbt"></span><span class="cbc">Quero o combo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="cbim"><img class="cbi1" alt=""><img class="cbi2" alt=""><span class="cbplus" aria-hidden="true">+</span></span></span></button><button type="button" class="hbnr xb" id="xmasB" data-act="all" aria-label="Feliz Natal — Sucesso Select — escolher presentes" tabindex="-1"><canvas class="xcv" aria-hidden="true"></canvas><span class="xfx" aria-hidden="true"></span><span class="xin"><span class="xt"><span class="xk2 xg">Sucesso Select</span><h3 class="xg">Feliz Natal</h3><span class="xs2 xg">Presente de sucesso é Sucesso Select</span><p>Lacoste, Fred Perry, Diesel, Plein Sport e muito mais. Escolha aqui e o nosso vendedor separa o presente para você.</p><span class="xc">Escolher presentes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></button><button type="button" class="hbnr" id="launch" data-id="mz-102468001" aria-label="Lançamento Mizuno Wave Prophecy 16 — ver peça" tabindex="-1"><span class="lt">Lançamento</span><img alt="Mizuno Wave Prophecy 16 — Símbolo de quem vive a rua"></button><button type="button" class="hbnr" id="launch2" data-id="mz-102426003" data-img="mz-banner-p1" aria-label="Mizuno Wave Prophecy 1 — chegou, feminino e masculino — ver peça" tabindex="-1"><span class="lt soon">Chegou · Feminino e masculino</span><img alt="Mizuno Wave Prophecy 1"></button><div class="hdots" id="hdots"><button type="button" aria-label="Nossa vitrine" aria-pressed="true"></button><button type="button" aria-label="Combo Wave Stratos + Slide Wave" aria-pressed="false"></button><button type="button" aria-label="Combo Wave Prophecy LS + Slide Wave" aria-pressed="false"></button><button type="button" aria-label="Feliz Natal" aria-pressed="false"></button><button type="button" aria-label="Lançamento Mizuno Wave Prophecy 16" aria-pressed="false"></button><button type="button" aria-label="Mizuno Wave Prophecy 1 — em breve" aria-pressed="false"></button></div></section><main class="wrap">
  <section class="nov" id="nov" aria-label="Novidades na vitrine"><div class="nvh"><div><span class="nvk"><i></i>Novidades</span><h2>Acabou de chegar na vitrine</h2><p>As últimas peças e cores que entraram na loja.</p></div><div class="nvr"><button type="button" class="nva" id="nvP" aria-label="Novidades anteriores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="nva" id="nvN" aria-label="Mais novidades"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="nvall" id="nvAll">Ver todas as novidades</button></div></div><div class="nvt" id="nvT"></div></section>
  <section class="sug" id="sug" aria-label="Sugestões para você"><h2>Sugestões para você</h2><div class="strack" id="strack"></div><div class="sdots" id="sdots"></div></section>
  <div class="phd" id="phd" hidden><nav class="pcats" id="pcats" aria-label="Categorias"></nav><h1 id="phT"></h1></div>
@@ -1913,6 +1916,9 @@ const products = [
 {id:'rp358100135',add:8,brand:'Replay',cat:'Camisetas',name:'Camiseta Regular Slim Replay',ref:'358100135',price:299.90,desc:'Camiseta Replay de modelagem regular slim, com o logo Replay em destaque no peito. Peça curinga para todas as estações.\n\n• Gola redonda e mangas curtas\n• Toque macio com elastano\n• Composição: 96% algodão, 4% elastano',colors:[{name:'Azul Marinho',hex:'#1f2a44',imgs:['rp358100135-1','rp358100135-2']}]},
 {id:'chchive',add:20,brand:'Champion',cat:'Acessórios',name:'Boné Champion Dad Hat C Logo 3D',ref:'790043501',price:219.90,desc:'Boné unissex no estilo baseball six panel, com visual clássico e o logo Champion em efeito 3D para mais destaque e autenticidade.\n\n• Estrutura confortável, com ótimo encaixe para uso prolongado\n• Ajuste traseiro regulável\n• Aba curva que ajuda na proteção contra o sol\n• Logo C Champion bordado em 3D na frente\n• Design atemporal, fácil de combinar',colors:[{name:'Verde Chive',hex:'#4f5a2e',imgs:['chchive-1','chchive-2','chchive-3','chchive-4']},{name:'Azul Marinho',hex:'#1c2433',imgs:['chc3d-mr-1','chc3d-mr-2']},{name:'Verde Oliva',hex:'#5f6b33',imgs:['chc3d-vd-1','chc3d-vd-2']},{name:'Preto',hex:'#111111',imgs:['chc3d-pt-1','chc3d-pt-2']},{name:'Bege',hex:'#c8b49a',imgs:['chc3d-bg-1','chc3d-bg-2']}]},
 ];
+// Promoção de fim de ano (até 31/12/2026 18h): Wave Prophecy LS ficam no preço original; depois voltam ao preço com desconto
+var PROMO_END = new Date('2026-12-31T18:00:00-03:00').getTime(), PROMO_LS = ['mz-102034003', 'mz-102300003', 'mz-102392003', 'mz-102356003', 'mz-102342003', 'mz-102405003'];
+if(Date.now() < PROMO_END) products.forEach(p => { if(!PROMO_LS.includes(p.id)) return; if(p.oldPrice){ p.price = p.oldPrice; delete p.oldPrice; } p.colors.forEach(c => { if(c.oldPrice){ c.price = c.oldPrice; delete c.oldPrice; } }); });
 // Mesma referência = mesma peça: as cores ficam juntas e cada cor guarda seu preço (com ou sem desconto)
 const ALIAS = {};
 (function(){
@@ -2309,7 +2315,7 @@ function render(){
  { const it = bag.find(b => b.id===p.id && b.c===ci); if(it && !csz) csz = it.t || ''; drawSize(); document.getElementById('dAddT').textContent = it ? ((it.t||'') !== csz ? 'Atualizar tamanho na sacola' : 'Na sacola ✓') : 'Adicionar à sacola'; }
 }
 function open(id, k, all, nopush){
- window.comboOther = 0;
+ comboOther = {};
  const was = cur && document.documentElement.classList.contains('pv') ? cur.id + '-' + ci : null;
  cur = products.find(x => x.id === id); if(!cur) return; ssTrack('view_item', {currency:'BRL', items:[gaItem(cur, k||0)]}); csz = ''; curVis = all ? cur.colors.map((c,i)=>i).filter(i => !cur.colors[i].espOnly || sec==='esp' || i===k) : visIdx(cur); ci = (k!=null && cur.colors[k]) ? k : curVis[0]; ii = 0;
  document.getElementById('dBrand').classList.toggle('grife', isG(cur.brand));
@@ -2566,7 +2572,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeBag(); }
 
 // ---- Sacola ----
 const BASE = location.origin + '/';
-let bag = []; try { bag = JSON.parse(localStorage.getItem('ss-bag')||'[]').map(b => Object.assign(fixRef(b), b.t ? {t:String(b.t)} : {})).filter(b => products.some(p => p.id===b.id && p.colors[b.c])); } catch(e){ bag = []; }
+let bag = []; try { bag = JSON.parse(localStorage.getItem('ss-bag')||'[]').map(b => Object.assign(fixRef(b), b.t ? {t:String(b.t)} : {}, b.combo ? {combo:b.combo} : {})).filter(b => products.some(p => p.id===b.id && p.colors[b.c])); } catch(e){ bag = []; }
 let bagSeen = null;
 const saveBag = () => { try { localStorage.setItem('ss-bag', JSON.stringify(bag)); } catch(e){} const now = bag.map(b => b.id+'|'+b.c); if(bagSeen) bag.forEach(b => { if(!bagSeen.includes(b.id+'|'+b.c)){ const p = products.find(x => x.id===b.id); if(p) ssTrack('add_to_cart', {currency:'BRL', items:[gaItem(p, b.c)]}); } }); bagSeen = now; };
 setTimeout(() => { bagSeen = bag.map(b => b.id+'|'+b.c); }, 0);
@@ -2583,7 +2589,7 @@ function drawBag(){
  const total = bag.reduce((t,b) => t + products.find(x=>x.id===b.id).colors[b.c].price, 0);
  const cdisc = window.COMBO ? comboBag() : 0; const total2 = total - cdisc;
  document.getElementById('bagTotal').textContent = brl(total2);
- let bc = document.getElementById('bagCombo'); if(!bc){ bc = document.createElement('div'); bc.id = 'bagCombo'; bc.className = 'bagcombo'; document.getElementById('bagTotal').parentNode.before(bc); } bc.hidden = !cdisc; if(cdisc) bc.innerHTML = `<span>${COMBO.name}: Wave Stratos + Slide Wave por ${brl(COMBO.price)}</span><b>− ${brl(cdisc)}</b>`;
+ let bc = document.getElementById('bagCombo'); if(!bc){ bc = document.createElement('div'); bc.id = 'bagCombo'; bc.className = 'bagcombo'; document.getElementById('bagTotal').parentNode.before(bc); } bc.hidden = !cdisc; if(cdisc) bc.innerHTML = comboBagList().map(x => `<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(x.cb.name)} por ${brl(x.cb.price)}</span><b>− ${brl(x.disc)}</b></div>`).join('');
  const lines = bag.map((b,i) => { const p = products.find(x=>x.id===b.id), c = p.colors[b.c], r = c.ref || p.ref, zs = sizesOf(p, c);
   return [`${i+1}. ${p.brand} · ${p.name}`,
    (c.name ? 'Cor: '+c.name : '') + (c.name && r ? ' · ' : '') + (r ? 'Ref. '+r : ''),
@@ -2591,7 +2597,7 @@ function drawBag(){
    'Valor: ' + brl(c.price),
    `${BASE}p/${p.id}-${b.c}`].filter(Boolean).join('\n'); });
  const anyT = bag.some(b => b.t), anyZ = bag.some(b => { const q = products.find(x=>x.id===b.id); return sizesOf(q, q.colors[b.c]).length; });
- const msg = `${greet()}! Vi estas peças na vitrine da Sucesso Select e tenho interesse:\n\n${lines.join('\n\n')}${cdisc ? `\n\n${COMBO.name} (válido até 31/12 às 18h): Wave Stratos LS + Slide Wave por ${brl(COMBO.price)} · desconto de ${brl(cdisc)}` : ''}\n\nTotal: ${brl(total2)} (${bag.length === 1 ? '1 peça' : bag.length + ' peças'})`
+ const msg = `${greet()}! Vi estas peças na vitrine da Sucesso Select e tenho interesse:\n\n${lines.join('\n\n')}${cdisc ? '\n\n' + comboBagList().map(x => `${x.cb.name} por ${brl(x.cb.price)} (válido até 31/12 às 18h) · desconto de ${brl(x.disc)}`).join('\n') : ''}\n\nTotal: ${brl(total2)} (${bag.length === 1 ? '1 peça' : bag.length + ' peças'})`
   + (anyT ? '\n\nOs tamanhos acima são a minha preferência. Pode conferir a disponibilidade, por favor?' : anyZ ? '\n\nPode me ajudar com os tamanhos e conferir a disponibilidade, por favor?' : '');
  document.getElementById('bagSend').href = 'https://wa.me/'+((sel && sel.whats) || DEFAULT_WHATS)+'?text='+encodeURIComponent(msg);
  document.getElementById('bagWho').textContent = sel ? 'Será enviado para '+sel.nome+', pelo WhatsApp.' : 'Será enviado para o nosso vendedor, pelo WhatsApp.';
@@ -2718,45 +2724,68 @@ function xmasFx(el){
  const cv = el.querySelector('.xcv'); const draw = () => xPine(cv); draw(); let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(draw, 200); });
  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 }
-// ---- Combo de fim de ano: Wave Stratos LS + Slide Wave por R$ 999 (até 31/12/2026 18h) ----
-var COMBO = {ids: ['mz-101185185', 'mz-106171171'], price: 999, end: new Date('2026-12-31T18:00:00-03:00'), name: 'Combo Fim de Ano'};
-var comboOn = () => Date.now() < COMBO.end.getTime() && COMBO.ids.every(id => products.some(p => p.id === id));
+// ---- Combos de fim de ano (até 31/12/2026 18h): tênis + Slide Mizuno Wave ----
+var COMBOS = [
+ {key: 'stratos', main: ['mz-101185185'], slide: 'mz-106171171', price: 999, name: 'Combo Wave Stratos LS + Slide Wave'},
+ {key: 'ls', main: PROMO_LS, slide: 'mz-106171171', price: 1199.99, name: 'Combo Wave Prophecy LS + Slide Wave'}
+];
+var COMBO_END = new Date(PROMO_END);
 var cP = id => products.find(p => p.id === id);
-var comboDe = () => COMBO.ids.reduce((t, id) => t + cP(id).colors[0].price, 0);
-function comboLeft(){ let ms = Math.max(0, COMBO.end - Date.now()); const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1000); return {d, h, m, s}; }
+var comboLive = () => Date.now() < PROMO_END;
+var comboList = () => comboLive() ? COMBOS.map((c, k) => Object.assign(c, {k, main: c.main.filter(cP)})).filter(c => c.main.length && cP(c.slide)) : [];
+var COMBO = 1;
+function comboLeft(){ let ms = Math.max(0, PROMO_END - Date.now()); const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1000); return {d, h, m, s}; }
 var p2 = n => String(n).padStart(2, '0');
 function comboTimerText(){ const t = comboLeft(); return (t.d ? t.d + 'd ' : '') + p2(t.h) + 'h ' + p2(t.m) + 'min ' + p2(t.s) + 's'; }
-var comboOther = 0;
+var comboOther = {};
 function comboBox(){
  const box = document.getElementById('dCombo'); if(!box) return;
- if(!cur || !comboOn() || !COMBO.ids.includes(cur.id)){ box.hidden = true; return; }
- const oid = COMBO.ids.find(id => id !== cur.id), o = cP(oid), me = cur.colors[ci] || cur.colors[0];
- if(comboOther >= o.colors.length) comboOther = 0;
- const oc = o.colors[comboOther], de = me.price + oc.price, eco = de - COMBO.price;
+ const list = cur ? comboList().filter(c => c.main.includes(cur.id) || c.slide === cur.id) : [];
+ if(!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+ const me = cur.colors[ci] || cur.colors[0];
  box.hidden = false;
- box.innerHTML = `<div class="dch"><span class="dck">Combo fim de ano</span><span class="dct" id="dcT">Termina em ${comboTimerText()}</span></div>
-  <h4>Leve o ${esc(cur.name)} + ${esc(o.name)} por R$ 999,00</h4>
+ box.innerHTML = list.map(cb => {
+  const isSlide = cur.id === cb.slide;
+  // opções do outro lado do combo: [id, cor]
+  const opts = isSlide ? cb.main.flatMap(id => cP(id).colors.map((c, i) => [id, i])) : cP(cb.slide).colors.map((c, i) => [cb.slide, i]);
+  let o = comboOther[cb.k]; if(o == null || !opts[o]) o = comboOther[cb.k] = 0;
+  const [oid, oi] = opts[o], op = cP(oid), oc = op.colors[oi], de = me.price + oc.price, eco = de - cb.price;
+  const lbl = ([id, i]) => { const q = cP(id), c = q.colors[i]; return isSlide ? (cb.main.length > 1 ? q.name.replace('Tênis Mizuno ', '') + ' · ' : '') + c.name : c.name; };
+  return `<div class="dcbx" data-k="${cb.k}"><div class="dch"><span class="dck">Combo fim de ano</span><span class="dct">Termina em ${comboTimerText()}</span></div>
+  <h4>${esc(cb.name.replace('Combo ', ''))} por ${brl(cb.price)}</h4>
   <div class="dci"><div class="dcp"><img src="${esc(src(me.imgs[0]))}" alt=""><div><b>${esc(cur.name)}</b><span>${esc(me.name)} · esta peça</span></div></div><span class="dcpl">+</span>
-  <div class="dcp"><img id="dcOI" src="${esc(src(oc.imgs[0]))}" alt=""><div><b>${esc(o.name)}</b><select id="dcOC" aria-label="Cor do ${esc(o.name)}">${o.colors.map((c, i) => `<option value="${i}"${i === comboOther ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div></div></div>
-  <div class="dcv">De <s>${brl(de)}</s> por<b>${brl(COMBO.price)}</b><em>Economize ${brl(eco)}</em></div>
-  <button type="button" class="dcb" id="dcB">Quero o combo</button>`;
- document.getElementById('dcOC').addEventListener('change', e => { comboOther = +e.target.value; comboBox(); });
- document.getElementById('dcB').addEventListener('click', () => {
-  const add = (id, c, t) => { const k = bag.findIndex(b => b.id === id && b.c === c); if(k < 0){ const it = {id, c, combo: 1}; if(t) it.t = t; bag.push(it); } else { bag[k].combo = 1; if(t) bag[k].t = t; } };
-  bag.forEach(b => { if(COMBO.ids.includes(b.id)) delete b.combo; });
-  add(cur.id, ci, csz); add(oid, comboOther, '');
-  saveBag(); bagCount(); try { syncQadd(); } catch(e){} try { if(window.gtag) gtag('event', 'combo_add', {item_id: cur.id}); } catch(e){}
+  <div class="dcp"><img src="${esc(src(oc.imgs[0]))}" alt=""><div><b>${esc(isSlide && cb.main.length > 1 ? 'Escolha o tênis' : op.name)}</b><select class="dcOC" data-k="${cb.k}" aria-label="Escolher a outra peça do combo">${opts.map((x, i) => `<option value="${i}"${i === o ? ' selected' : ''}>${esc(lbl(x))}</option>`).join('')}</select></div></div></div>
+  <div class="dcv">De <s>${brl(de)}</s> por<b>${brl(cb.price)}</b><em>Economize ${brl(eco)}</em></div>
+  <button type="button" class="dcb" data-k="${cb.k}">Quero o combo</button></div>`; }).join('');
+ box.querySelectorAll('.dcOC').forEach(el => el.addEventListener('change', e => { comboOther[+el.dataset.k] = +e.target.value; comboBox(); }));
+ box.querySelectorAll('.dcb').forEach(el => el.addEventListener('click', () => {
+  const cb = COMBOS[+el.dataset.k], isSlide = cur.id === cb.slide;
+  const opts = isSlide ? cb.main.flatMap(id => cP(id).colors.map((c, i) => [id, i])) : cP(cb.slide).colors.map((c, i) => [cb.slide, i]);
+  const [oid, oi] = opts[comboOther[cb.k] || 0];
+  bag.forEach(b => { if(b.combo === cb.k + 1) delete b.combo; });
+  const add = (id, c, t) => { const k = bag.findIndex(b => b.id === id && b.c === c && !b.combo); if(k < 0){ const it = {id, c, combo: cb.k + 1}; if(t) it.t = t; bag.push(it); } else { bag[k].combo = cb.k + 1; if(t) bag[k].t = t; } };
+  add(cur.id, ci, csz); add(oid, oi, '');
+  saveBag(); bagCount(); try { syncQadd(); } catch(e){} try { if(window.gtag) gtag('event', 'combo_add', {item_id: cur.id, combo: cb.key}); } catch(e){}
   render(); close(); openBag();
- });
+ }));
 }
-function comboBag(){ if(!comboOn()) return 0; const its = COMBO.ids.map(id => bag.find(b => b.id === id && b.combo)); if(its.some(x => !x)) return 0; const de = its.reduce((t, b) => t + cP(b.id).colors[b.c].price, 0); return Math.max(0, de - COMBO.price); }
+// desconto dos combos que estão completos na sacola
+function comboBagList(){
+ if(!comboLive()) return [];
+ return COMBOS.map((cb, k) => { const its = bag.filter(b => b.combo === k + 1); const m = its.find(b => cb.main.includes(b.id)), sl = its.find(b => b.id === cb.slide); if(!m || !sl) return null; const de = cP(m.id).colors[m.c].price + cP(sl.id).colors[sl.c].price; return {cb, disc: Math.max(0, de - cb.price)}; }).filter(Boolean);
+}
+function comboBag(){ return comboBagList().reduce((t, x) => t + x.disc, 0); }
 (function(){
- const el = document.getElementById('comboB'); if(!el) return;
- if(!comboOn()){ el.hidden = true; return; }
- const s1 = cP(COMBO.ids[0]), s2 = cP(COMBO.ids[1]);
- document.getElementById('cbI1').src = src(s1.colors[0].imgs[0]); document.getElementById('cbI2').src = src(s2.colors[0].imgs[0]);
- document.getElementById('cbDe').textContent = brl(comboDe());
- const tt = () => { if(!comboOn()){ el.hidden = true; return; } const t = comboLeft(); document.getElementById('cbT').innerHTML = [[t.d, 'dias'], [t.h, 'horas'], [t.m, 'min'], [t.s, 'seg']].map(([v, l]) => `<span>${p2(v)}<i>${l}</i></span>`).join(''); const dt = document.getElementById('dcT'); if(dt) dt.textContent = 'Termina em ' + comboTimerText(); };
+ const els = [...document.querySelectorAll('.hbnr.cb')]; if(!els.length) return;
+ const live = comboList();
+ els.forEach(el => {
+  const cb = live.find(c => c.key === el.dataset.combo); if(!cb){ el.hidden = true; return; }
+  const m = cP(el.dataset.open) || cP(cb.main[0]), sl = cP(cb.slide);
+  el.querySelector('.cbi1').src = src(m.colors[0].imgs[0]); el.querySelector('.cbi2').src = src(sl.colors[0].imgs[0]);
+  const de = el.querySelector('.cbde'); if(de) de.textContent = brl(m.colors[0].price + sl.colors[0].price);
+  const ec = el.querySelector('.cbeco'); if(ec) ec.textContent = brl(Math.max(...cb.main.flatMap(id => cP(id).colors.map(c => c.price))) + sl.colors[0].price - cb.price);
+ });
+ const tt = () => { if(!comboLive()){ els.forEach(el => el.hidden = true); const b = document.getElementById('dCombo'); if(b) b.hidden = true; return; } const t = comboLeft(); const h = [[t.d, 'dias'], [t.h, 'horas'], [t.m, 'min'], [t.s, 'seg']].map(([v, l]) => `<span>${p2(v)}<i>${l}</i></span>`).join(''); els.forEach(el => { const q = el.querySelector('.cbt'); if(q) q.innerHTML = h; }); document.querySelectorAll('#dCombo .dct').forEach(d => d.textContent = 'Termina em ' + comboTimerText()); };
  tt(); setInterval(tt, 1000);
 })();
 // ---- Banner de lançamento (Mizuno Wave Prophecy 16) ----
@@ -2766,7 +2795,7 @@ function comboBag(){ if(!comboOn()) return 0; const its = COMBO.ids.map(id => ba
  const imgs = {launch:'mz-banner-p16'};
  const all = [...hero.querySelectorAll('.hbnr')], dl = [...dots.querySelectorAll('button')];
  const bs = [];
- all.forEach((el, k) => { if(el.dataset.combo){ if(el.hidden){ if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => open(COMBO.ids[0], 0, true)); bs.push(el); return; } if(el.dataset.act){ const d = new Date(); if(d.getMonth() !== 11 || d.getDate() > 25){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => document.getElementById('heroAll').click()); bs.push(el); requestAnimationFrame(() => xmasFx(el)); return; }
+ all.forEach((el, k) => { if(el.dataset.combo){ if(el.hidden){ if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => open(el.dataset.open, 0, true)); bs.push(el); return; } if(el.dataset.act){ const d = new Date(); if(d.getMonth() !== 11 || d.getDate() > 25){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.addEventListener('click', () => document.getElementById('heroAll').click()); bs.push(el); requestAnimationFrame(() => xmasFx(el)); return; }
  const p = products.find(x => x.id === el.dataset.id); if(!p){ el.hidden = true; if(dl[k+1]) dl[k+1].hidden = true; return; } el.querySelector('img').src = src(el.dataset.img || imgs[el.id]); el.addEventListener('click', () => open(p.id, 0, true)); bs.push(el); });
  if(!bs.length){ dots.hidden = true; return; }
  const dv = dl.filter(d => !d.hidden), N = bs.length + 1;
@@ -2786,7 +2815,7 @@ function comboBag(){ if(!comboOn()) return 0; const its = COMBO.ids.map(id => ba
  hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; moved = false; }, {passive:true});
  hero.addEventListener('touchend', e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40){ moved = true; show(dx < 0 ? cur + 1 : cur - 1); tick(); } }, {passive:true});
  b.addEventListener('click', e => { if(moved){ e.stopImmediatePropagation(); moved = false; } }, true);
- show(bs[0] && bs[0].id === 'comboB' ? 1 : 0); tick();
+ show(bs[0] && bs[0].classList.contains('cb') ? 1 : 0); tick();
 })();
 // ---- Banner de sugestões ----
 // Peças em destaque (mais procuradas) — ids definidos pela loja
